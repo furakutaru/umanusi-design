@@ -1,5 +1,5 @@
 'use client';
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { getStoredUtm } from "@/lib/utm";
@@ -46,6 +46,13 @@ export default function McardFormPage() {
 
   const isAdditionalOrder = orderType === "追加のご依頼";
   const isMailDelivery = delivery === "郵送";
+
+  const startedRef = useRef(false);
+  const handleFormStart = () => {
+    if (startedRef.current) return;
+    startedRef.current = true;
+    sendEvent("contact_form_start", { form: "mcard_order" });
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -94,10 +101,7 @@ export default function McardFormPage() {
 
       if (!res.ok) throw new Error("submit_failed");
 
-      sendEvent("form_submission_complete", {
-        event_category: "engagement",
-        event_label: "mcard_order",
-      });
+      sendEvent("contact_form_submit", { form: "mcard_order" });
       setStatus("done");
     } catch {
       setErrorMessage("送信に失敗しました。お手数ですが時間をおいて再度お試しください。");
@@ -134,7 +138,7 @@ export default function McardFormPage() {
           テンプレート式の名刺に印刷したQRコードから、愛馬情報を常に最新の状態で見せられる商品です。ご利用にはUmanusiRewardへの登録が前提となります。
         </p>
 
-        <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-6">
+        <form onSubmit={handleSubmit} onFocus={handleFormStart} className="mt-8 flex flex-col gap-6">
           <fieldset className="flex flex-col gap-2">
             <legend className="text-sm font-semibold text-gray-800">
               ご注文の種類 <span className="text-red-600">必須</span>
