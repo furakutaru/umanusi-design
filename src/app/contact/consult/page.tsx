@@ -1,5 +1,5 @@
 'use client';
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { getStoredUtm } from "@/lib/utm";
 import { sendEvent } from "@/lib/analytics";
@@ -23,6 +23,13 @@ export default function ConsultFormPage() {
     setAwareness((prev) =>
       prev.includes(value) ? prev.filter((v) => v !== value) : [...prev, value]
     );
+  };
+
+  const startedRef = useRef(false);
+  const handleFormStart = () => {
+    if (startedRef.current) return;
+    startedRef.current = true;
+    sendEvent("contact_form_start", { form: "consult" });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -82,7 +89,7 @@ export default function ConsultFormPage() {
           「こんなことは可能でしょうか？」という段階で構いません。お名前は任意です。
         </p>
 
-        <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-6">
+        <form onSubmit={handleSubmit} onFocus={handleFormStart} className="mt-8 flex flex-col gap-6">
           <label className="flex flex-col gap-1.5">
             <span className="text-sm font-semibold text-gray-800">お名前（ニックネーム可）</span>
             <input

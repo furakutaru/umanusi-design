@@ -1,5 +1,5 @@
 'use client';
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { getStoredUtm } from "@/lib/utm";
 import { sendEvent } from "@/lib/analytics";
@@ -53,6 +53,13 @@ export default function OrderFormPage() {
     setAwareness((prev) =>
       prev.includes(value) ? prev.filter((v) => v !== value) : [...prev, value]
     );
+  };
+
+  const startedRef = useRef(false);
+  const handleFormStart = () => {
+    if (startedRef.current) return;
+    startedRef.current = true;
+    sendEvent("contact_form_start", { form: "order_request" });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -120,7 +127,7 @@ export default function OrderFormPage() {
           詳しい仕様が決まっていなくても大丈夫です。わかる範囲でご記入ください。
         </p>
 
-        <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-6">
+        <form onSubmit={handleSubmit} onFocus={handleFormStart} className="mt-8 flex flex-col gap-6">
           <label className="flex flex-col gap-1.5">
             <span className="text-sm font-semibold text-gray-800">
               お名前 <span className="text-red-600">必須</span>
