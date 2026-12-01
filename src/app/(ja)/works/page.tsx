@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { WORKS } from "../../data/works";
-import { WorkCard } from "../../components/WorkCard";
-import { ConsultCTA } from "../../components/ConsultCTA";
+import { WORKS } from "@/data/works";
+import { WorkCard } from "@/components/WorkCard";
+import { ConsultCTA } from "@/components/ConsultCTA";
 
 export const metadata: Metadata = {
   title: "制作事例",

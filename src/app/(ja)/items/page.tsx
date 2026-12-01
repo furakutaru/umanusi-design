@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { ITEMS, ITEM_CATEGORY_LABELS, type ItemCategory } from "../../data/items";
-import { ItemCard } from "../../components/ItemCard";
-import { ConsultCTA } from "../../components/ConsultCTA";
+import { ITEMS, ITEM_CATEGORY_LABELS, type ItemCategory } from "@/data/items";
+import { ItemCard } from "@/components/ItemCard";
+import { ConsultCTA } from "@/components/ConsultCTA";
 
 export const metadata: Metadata = {
   title: "対応アイテム一覧",
