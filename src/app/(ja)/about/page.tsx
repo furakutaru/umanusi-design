@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ProfileImage } from "../../components/ProfileImage";
-import { ConsultCTA } from "../../components/ConsultCTA";
-import { NOTE_ARTICLES } from "../../data/notes";
-import { NOTE_URL } from "../../data/contact";
+import { ProfileImage } from "@/components/ProfileImage";
+import { ConsultCTA } from "@/components/ConsultCTA";
+import { NOTE_ARTICLES } from "@/data/notes";
+import { NOTE_URL } from "@/data/contact";
 
 export const metadata: Metadata = {
   title: "馬主デザイナーについて",

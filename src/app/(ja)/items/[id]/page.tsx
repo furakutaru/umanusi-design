@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ITEMS, ITEM_CATEGORY_LABELS } from "../../../data/items";
-import { WORKS } from "../../../data/works";
-import { WorkCard } from "../../../components/WorkCard";
-import { ItemImageGallery } from "../../../components/ItemImageGallery";
-import { ExternalLinkIcon } from "../../../components/ExternalLinkIcon";
-import { ConsultCTA } from "../../../components/ConsultCTA";
-import { FAQItem } from "../../../components/FAQItem";
-import { renderInlineMarkup } from "../../../lib/textMarkup";
+import { ITEMS, ITEM_CATEGORY_LABELS } from "@/data/items";
+import { WORKS } from "@/data/works";
+import { WorkCard } from "@/components/WorkCard";
+import { ItemImageGallery } from "@/components/ItemImageGallery";
+import { ExternalLinkIcon } from "@/components/ExternalLinkIcon";
+import { ConsultCTA } from "@/components/ConsultCTA";
+import { FAQItem } from "@/components/FAQItem";
+import { renderInlineMarkup } from "@/lib/textMarkup";
 
 interface ItemDetailPageProps {
   params: Promise<{ id: string }>;

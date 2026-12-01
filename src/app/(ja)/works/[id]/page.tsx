@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { WORKS, getRelatedWorks } from "../../../data/works";
-import { ITEMS } from "../../../data/items";
-import { WorkCard } from "../../../components/WorkCard";
-import { ExternalLinkIcon } from "../../../components/ExternalLinkIcon";
-import { ConsultCTA } from "../../../components/ConsultCTA";
-import { AnimatedUnderline } from "../../../components/AnimatedUnderline";
-import { StoryGallery } from "../../../components/StoryGallery";
+import { WORKS, getRelatedWorks } from "@/data/works";
+import { ITEMS } from "@/data/items";
+import { WorkCard } from "@/components/WorkCard";
+import { ExternalLinkIcon } from "@/components/ExternalLinkIcon";
+import { ConsultCTA } from "@/components/ConsultCTA";
+import { AnimatedUnderline } from "@/components/AnimatedUnderline";
+import { StoryGallery } from "@/components/StoryGallery";
 
 // ストーリー本文の簡易マークアップ:
 // **強調** / __アンダーライン強調__（Q&Aと同じ演出） / [[表示テキスト|workのid]] で別事例へリンク
