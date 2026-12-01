@@ -9,6 +9,10 @@ export interface BeforeAfterPair {
   afterAlt: string;
   /** 画像の縦横比（幅 / 高さ） */
   aspectRatio: number;
+  /** スライダーの下に出す説明（省略可） */
+  caption?: string;
+  /** 右上のラベル（省略時は "Our design"） */
+  afterLabel?: string;
 }
 
 interface BeforeAfterSliderProps {
@@ -49,7 +53,7 @@ export const BeforeAfterSlider = ({
           {beforeLabel}
         </span>
         <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-red-600 px-3 py-1 text-xs font-bold text-white">
-          {afterLabel}
+          {pair.afterLabel ?? afterLabel}
         </span>
         <input
           type="range"
@@ -61,6 +65,7 @@ export const BeforeAfterSlider = ({
           className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
         />
       </div>
+      {pair.caption && <figcaption className="mt-3 text-xs text-gray-500">{pair.caption}</figcaption>}
     </figure>
   );
 };

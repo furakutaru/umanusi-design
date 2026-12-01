@@ -1,4 +1,14 @@
-import type { PackageId } from "./catalog";
+import {
+  OPTIONS,
+  STAND_EXTRA_LARGE_SIZE_LABEL,
+  STAND_INCLUDED_SIZE_LABEL,
+  STAND_MEDIUM_SIZE_LABEL,
+  STAND_LARGE_SIZE_LABEL,
+  STAND_MIN_SIZE_LABEL,
+  TAPESTRY_SIZE_LABEL,
+  formatOptionPrice,
+  type PackageId,
+} from "./catalog";
 import type { EnFaq } from "./faq";
 
 export type ItemSlug = Exclude<PackageId, "logo">;
@@ -130,8 +140,12 @@ export const EN_ITEMS: Record<ItemSlug, EnItemContent> = {
           "A stand with a saddlecloth-number base that shows the record of the day: the date, the racecourse and the time.",
       },
       {
+        question: "What size are the stands?",
+        answer: `You choose. Any size from ${STAND_MIN_SIZE_LABEL} up to ${STAND_INCLUDED_SIZE_LABEL} is included in the set price, and we confirm yours by email.`,
+      },
+      {
         question: "Can I order a larger stand?",
-        answer: "Yes. Large sizes are quoted with your order.",
+        answer: `Yes. The medium size (${STAND_MEDIUM_SIZE_LABEL}) is ${formatOptionPrice(OPTIONS["large-stand-15"])} and the large size (${STAND_LARGE_SIZE_LABEL}) is ${formatOptionPrice(OPTIONS["large-stand-20"])}. Each is one price for the set: all five stands are made at that size. The extra-large size (${STAND_EXTRA_LARGE_SIZE_LABEL}) is quoted with your order.`,
       },
     ],
   },
@@ -173,11 +187,11 @@ export const EN_ITEMS: Record<ItemSlug, EnItemContent> = {
     slug: "tapestry",
     metaTitle: "Winner's Tapestry — your winning photo as a Japanese fabric tapestry",
     metaDescription:
-      "Your winning photograph designed as a fabric tapestry in the Japanese B2 style, with the horse's name in katakana. Designed by a racehorse owner in Japan. No frame needed.",
+      `Your winning photograph designed as a ${TAPESTRY_SIZE_LABEL} fabric tapestry in the Japanese style, with the horse's name in katakana. Designed by a racehorse owner in Japan. No frame needed.`,
     h1: "How can I display my horse's winning photo without a frame?",
     tagline: "Hang it as it arrives.",
     answer:
-      "As a tapestry. UMANUSI Design turns your winning photograph into a fabric tapestry in the Japanese B2 style, designed by a racehorse owner with your horse's name set large in katakana and a racing-record table. It needs no frame.",
+      `As a tapestry. UMANUSI Design turns your winning photograph into a ${TAPESTRY_SIZE_LABEL} fabric tapestry in the Japanese style, designed by a racehorse owner with your horse's name set large in katakana and a racing-record table. It needs no frame.`,
     body: [
       "A B2 tapestry is the wall format of Japanese fan culture: printed fabric on a rod, light enough to fold into a parcel and ready to hang the day it arrives.",
       "The images on this page are a design concept. The Winner's Tapestry is a new item for us, and we will show you a proof of your own design before anything is made.",
@@ -188,6 +202,7 @@ export const EN_ITEMS: Record<ItemSlug, EnItemContent> = {
       katakana: "カザグルマ",
       romanName: "Design concept",
       rows: [
+        { label: "Size", value: TAPESTRY_SIZE_LABEL },
         { label: "Name", value: "Set large in katakana" },
         { label: "Picture", value: "Designed from your winning photograph" },
         { label: "Record table", value: "Age and sex, pedigree, career record" },
@@ -201,6 +216,10 @@ export const EN_ITEMS: Record<ItemSlug, EnItemContent> = {
       "The record you want in the table",
     ],
     faq: [
+      {
+        question: "What size is the tapestry?",
+        answer: `${TAPESTRY_SIZE_LABEL}, portrait.`,
+      },
       {
         question: "Does the tapestry need a frame?",
         answer: "No. It is made to hang as it arrives.",

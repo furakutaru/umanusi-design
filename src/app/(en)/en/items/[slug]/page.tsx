@@ -29,7 +29,19 @@ interface PageProps {
 
 // Before（元の写真）→ After（デザイン済み）の画像ペア。
 // 画像を public/en/ に置いてここに登録すると、そのアイテムのページにスライダーが表示される。
-const BEFORE_AFTER: Partial<Record<ItemSlug, BeforeAfterPair>> = {};
+const BEFORE_AFTER: Partial<Record<ItemSlug, BeforeAfterPair>> = {
+  "acrylic-stand": {
+    before: "/en/stand-before.webp",
+    after: "/en/stand-after.webp",
+    beforeAlt:
+      "The original photograph: the racehorse Fermat Point with its jockey and handler in the winner's circle at Kanazawa racecourse",
+    afterAlt:
+      "The finished acrylic stand: the horse, jockey and handler cut out of that photograph, on a base reading 1st, Fermat Point",
+    aspectRatio: 1600 / 1067,
+    afterLabel: "The finished stand",
+    caption: "The photograph we were sent, and the acrylic stand made from it. Drag to compare.",
+  },
+};
 
 export const dynamicParams = false;
 
