@@ -1,0 +1,149 @@
+// 英語セクションの文章。JSX に直接書くと lint（react/no-unescaped-entities）に掛かるため、
+// 引用符やアポストロフィを含む文はここに文字列として置く。
+import { LEAD_TIME_SENTENCE, PRICE_BASIS, REGION_SENTENCE, REVISION_ROUNDS } from "./catalog";
+
+export const BRAND = {
+  name: "UMANUSI Design",
+  descriptor: "Racehorse Keepsakes from Japan",
+  kanji: "馬主",
+};
+
+export const DEFINITION =
+  `UMANUSI Design is a made-to-order keepsake studio in Japan, run by a racehorse owner. "Umanusi" (馬主) is the Japanese word for a racehorse owner. We design trading cards, acrylic stands and fabric tapestries from your horse's photographs and racing record — for owners, partnerships and syndicates in ${REGION_SENTENCE}.`;
+
+export const HOME = {
+  metaTitle: "Racehorse Keepsakes from Japan: trading cards, acrylic stands and tapestries of your own horse",
+  metaDescription:
+    "UMANUSI Design is a made-to-order keepsake studio in Japan, run by a racehorse owner. Custom trading cards, acrylic stands and tapestries of your own racehorse, for owners and syndicates in the United States and Australia. All-in USD prices.",
+  h1: ["Your horse.", "Your moment.", "Made in Japan."],
+  cta: "Start your order",
+  secondaryCta: "See all prices",
+  trust: [
+    "Designed by an active racehorse owner",
+    "Prices include design, production and standard international shipping",
+    "Digital proof before production — nothing is printed without your approval",
+    "Payment by card or PayPal",
+  ],
+  definitionHeading: "What is UMANUSI Design?",
+  packagesHeading: "What can I order for my own racehorse?",
+  packagesLead: `Four keepsakes designed from your own photographs and your horse's record, plus logo design. ${PRICE_BASIS}`,
+  cardHeading: "Can I get trading cards made of my own racehorse?",
+  cardBody:
+    "Yes. Send us your photographs and your horse's racing record, and we design a holographic trading card around them — palmares, pedigree and the day it happened. This one was made for Age Runner.",
+  standHeading: "Can a win photo become something I keep on my desk?",
+  standBody:
+    "Yes. We cut your horse out of your own photograph and finish it as an acrylic stand. The diorama type adds a saddlecloth-number base with the date, the racecourse and the time. This one was made for Fermat Point.",
+  tapestryHeading: "What is a Japanese-style tapestry?",
+  tapestryBody:
+    "A fabric wall hanging on a rod — the format Japanese fans use for the athletes and characters they follow. We design your winning photograph as one, with the name set large in katakana. No frame needed: hang it as it arrives.",
+  tapestryCaption: "Design concept",
+  digitalHeading: "Do you design logos for owners, stables and syndicates?",
+  digitalBody:
+    "Yes. Logo design is delivered as files, so there is no shipping and no duties. Social media graphics are available on request.",
+  digitalLogoLink: "Logo design",
+  digitalSocialLink: "Ask about social media graphics",
+  howHeading: "How does ordering work?",
+  howSteps: [
+    {
+      title: "Start your order",
+      body: "Choose a package and tell us your horse's name and your email. We do not ask for an address or a card number on this site.",
+    },
+    {
+      title: "Confirm and pay",
+      body: "We confirm the details by email and send a PayPal invoice. You can pay by card or PayPal.",
+    },
+    {
+      title: "Send photos, approve the proof",
+      body: `Send your photographs and your horse's details by email. We show you a digital proof; ${numberWord(REVISION_ROUNDS)} revision rounds are included, and nothing is printed until you approve it.`,
+    },
+    {
+      title: "Made in Japan, shipped with tracking",
+      body: `We produce in Japan and ship with tracking. ${LEAD_TIME_SENTENCE}`,
+    },
+  ],
+  syndicateHeading: "Can a syndicate or racing club order for its members?",
+  syndicateBody:
+    "Yes, in two ways. Neither needs the club to hold stock.",
+  syndicatePoints: [
+    {
+      title: "Member-direct ordering",
+      body: "Your members order their own horse's items from us directly. There is no cost and no stock for the club.",
+    },
+    {
+      title: "Club orders and stable sets",
+      body: "One order for the club or the stable, quoted to your numbers. Ask for a quote.",
+    },
+  ],
+  syndicateCta: "Ask for a club quote",
+  whyHeading: "How is this different from a template card printer?",
+  whyBody:
+    "Template services let you drop a photo into a layout yourself. Here a designer who owns racehorses builds each piece from your horse's racing record and pedigree, shows you a proof, and makes it to order.",
+  faqHeading: "Questions owners ask",
+  footerLine: "UMANUSI Design — Racehorse keepsakes from Japan. Operated from Japan by a racehorse owner and designer.",
+  footerHeading: "Ready when your horse is.",
+  footerSub: "Pick a package, tell us the name. We take it from there by email.",
+};
+
+export const PRICES_PAGE = {
+  metaTitle: "Prices — all packages and options in US dollars",
+  // 価格を含む description はページ側で catalog から組み立てる
+  metaDescriptionPrefix: "Every UMANUSI Design package and option with its price in US dollars.",
+  metaDescriptionSuffix: "Design, production and standard international shipping included.",
+  h1: "How much does a custom racehorse keepsake cost?",
+  lead: PRICE_BASIS,
+  packagesHeading: "Packages",
+  optionsHeading: "Options",
+  optionsLead: "Options are added to a package. Each one is listed with the packages it applies to.",
+  termsHeading: "What every order includes",
+};
+
+export const LOGO_PAGE = {
+  metaTitle: "Logo design for racehorse owners, stables and syndicates",
+  metaDescriptionPrefix: "Logo design by a racehorse owner and designer in Japan, for owners, stables and syndicates.",
+  metaDescriptionSuffix: "Delivered as files with no shipping and no duties.",
+  h1: "Can I get a logo designed for my stable or syndicate?",
+  lead:
+    "Yes. UMANUSI Design creates logos for racehorse owners, stables and syndicates. The work is delivered as files by email, so there is no shipping, no duties and no delivery risk.",
+  points: [
+    "Designed by a designer who owns racehorses",
+    "A digital proof first, with two revision rounds included",
+    "Final files delivered by email",
+  ],
+  priceNote: "The price depends on the scope. We confirm it by email before you pay.",
+  socialHeading: "Do you make social media graphics?",
+  socialBody: "Yes, on request. Tell us what you need and we will quote it by email.",
+};
+
+export const ORDER_PAGE = {
+  metaTitle: "Start your order",
+  metaDescription:
+    "Start an order with UMANUSI Design. Choose a package and give your horse's name and your email. No address and no payment details are collected on this site.",
+  h1: "Start your order",
+  lead:
+    "Three fields. We reply by email to confirm the details and send a PayPal invoice — you can pay by card or PayPal.",
+  packageLabel: "Package",
+  packagePlaceholder: "Choose one",
+  horseLabel: "Your horse's name",
+  emailLabel: "Your email",
+  required: "required",
+  note:
+    "We do not collect your address or payment details here. Your shipping address is taken on the PayPal side when you pay.",
+  agree: "I have read the terms of sale.",
+  submit: "Send",
+  submitting: "Sending…",
+  error: "Something went wrong. Please try again in a moment.",
+  doneHeading: "Thank you — we have your order request.",
+  doneBody:
+    "We will email you to confirm the details and send a PayPal invoice. If you do not see our email, please check your spam folder.",
+  doneBack: "Back to the top page",
+};
+
+export const NOT_FOUND = {
+  heading: "Page not found",
+  body: "The page you are looking for may have moved.",
+  back: "Back to the top page",
+};
+
+function numberWord(n: number): string {
+  return ["zero", "one", "two", "three", "four", "five"][n] ?? String(n);
+}
