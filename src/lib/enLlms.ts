@@ -23,7 +23,7 @@ export function buildEnLlmsSection(): string {
     const appliesTo = PACKAGES.filter((pkg) => pkg.optionIds.includes(id))
       .map((pkg) => pkg.name)
       .join(", ");
-    return `- ${option.name}: ${formatOptionPrice(option)} (applies to: ${appliesTo})`;
+    return `- ${option.name}: ${formatOptionPrice(option)}. ${option.detail} (applies to: ${appliesTo})`;
   });
 
   const faqLines = HOME_FAQ.map((faq) => `- ${faq.question} ${faq.answer}`);

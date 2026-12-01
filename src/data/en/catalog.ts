@@ -18,6 +18,31 @@ export const REVISION_ROUNDS = 2;
 // schema.org の在庫値。Rich Results Test でエラーになる場合は InStock に切り替える。
 export const SCHEMA_AVAILABILITY = "https://schema.org/MadeToOrder";
 
+// 寸法は米国向けにインチを併記する。
+function toInches(mm: number, digits = 1): string {
+  return (mm / 25.4).toFixed(digits).replace(/\.0$/, "");
+}
+
+// タペストリーの仕上がりサイズ（B2）。
+export const TAPESTRY_SIZE = { name: "B2", widthMm: 515, heightMm: 728 } as const;
+export const TAPESTRY_SIZE_LABEL = `${TAPESTRY_SIZE.name} (${TAPESTRY_SIZE.widthMm} x ${TAPESTRY_SIZE.heightMm} mm / ${toInches(TAPESTRY_SIZE.widthMm)} x ${toInches(TAPESTRY_SIZE.heightMm)} in)`;
+
+// トレカの仕上がりサイズ。
+export const CARD_SIZE = { widthMm: 63, heightMm: 88 } as const;
+export const CARD_SIZE_LABEL = `${CARD_SIZE.widthMm} x ${CARD_SIZE.heightMm} mm / ${toInches(CARD_SIZE.widthMm)} x ${toInches(CARD_SIZE.heightMm)} in`;
+
+// アクスタのサイズ。約 5cm から選べ、10cm 級までがセット価格に含まれる。
+// それより大きいサイズはオプションで、料金は「5個すべてをそのサイズにする」セット単位。
+export const STAND_SIZES_CM = { min: 5, included: 10, medium: 15, large: 20, extraLarge: 30 } as const;
+function cmLabel(cm: number): string {
+  return `about ${cm} cm / ${toInches(cm * 10, 0)} in`;
+}
+export const STAND_MIN_SIZE_LABEL = cmLabel(STAND_SIZES_CM.min);
+export const STAND_INCLUDED_SIZE_LABEL = cmLabel(STAND_SIZES_CM.included);
+export const STAND_MEDIUM_SIZE_LABEL = cmLabel(STAND_SIZES_CM.medium);
+export const STAND_LARGE_SIZE_LABEL = cmLabel(STAND_SIZES_CM.large);
+export const STAND_EXTRA_LARGE_SIZE_LABEL = cmLabel(STAND_SIZES_CM.extraLarge);
+
 export const DIGITAL_CARD_DEMO_URL = "https://umanusi-card.ec-yuma.workers.dev/";
 
 export type PackageId = "trading-card" | "acrylic-stand" | "otaku-set" | "tapestry" | "logo";
@@ -29,7 +54,9 @@ export type OptionId =
   | "serial-seal"
   | "extra-stand"
   | "diorama"
-  | "large-stand"
+  | "large-stand-15"
+  | "large-stand-20"
+  | "large-stand-30"
   | "express";
 
 export interface PackageOption {
@@ -75,13 +102,13 @@ export const OPTIONS: Record<OptionId, PackageOption> = {
     id: "top-loader",
     name: "Top loader",
     detail: "A rigid top loader for your showpiece card.",
-    priceUsd: null,
+    priceUsd: 10,
   },
   "serial-seal": {
     id: "serial-seal",
     name: "Serial-numbered seal",
     detail: "A numbered holographic seal that closes the top loader.",
-    priceUsd: null,
+    priceUsd: 15,
   },
   "extra-stand": {
     id: "extra-stand",
@@ -92,13 +119,26 @@ export const OPTIONS: Record<OptionId, PackageOption> = {
   diorama: {
     id: "diorama",
     name: "Diorama type",
-    detail: "A saddlecloth-number base that carries the date, the racecourse and the time.",
+    detail:
+      "A saddlecloth-number base that carries the date, the racecourse and the time, on all five stands. Priced per set, not per stand.",
     priceUsd: 30,
   },
-  "large-stand": {
-    id: "large-stand",
-    name: "Large size",
-    detail: "Larger than the standard stand.",
+  "large-stand-15": {
+    id: "large-stand-15",
+    name: `Medium size (${STAND_MEDIUM_SIZE_LABEL})`,
+    detail: `All five stands made at ${STAND_MEDIUM_SIZE_LABEL}. Priced per set, not per stand.`,
+    priceUsd: 30,
+  },
+  "large-stand-20": {
+    id: "large-stand-20",
+    name: `Large size (${STAND_LARGE_SIZE_LABEL})`,
+    detail: `All five stands made at ${STAND_LARGE_SIZE_LABEL}. Priced per set, not per stand.`,
+    priceUsd: 60,
+  },
+  "large-stand-30": {
+    id: "large-stand-30",
+    name: `Extra-large size (${STAND_EXTRA_LARGE_SIZE_LABEL})`,
+    detail: `All five stands made at ${STAND_EXTRA_LARGE_SIZE_LABEL}. Priced to your order.`,
     priceUsd: null,
   },
   express: {
@@ -121,7 +161,7 @@ export const PACKAGES: Package[] = [
     oneLine: "Your horse, printed like a star athlete. 100 holographic cards with palmares and pedigree.",
     includes: [
       "One card design by a racehorse owner and designer",
-      "100 holographic trading cards (63 x 88 mm)",
+      `100 holographic trading cards (${CARD_SIZE_LABEL})`,
       "Racing record and pedigree set on the card",
       "Digital proof with two revision rounds",
       "A Digital Edition of your own horse's card",
@@ -143,11 +183,12 @@ export const PACKAGES: Package[] = [
     includes: [
       "One stand design by a racehorse owner and designer",
       "Five acrylic stands of that design",
+      `Your choice of size, from ${STAND_MIN_SIZE_LABEL} up to ${STAND_INCLUDED_SIZE_LABEL}`,
       "Your horse cut out from your own photograph",
       "Digital proof with two revision rounds",
       "Standard tracked international shipping",
     ],
-    optionIds: ["extra-stand", "diorama", "large-stand", "express"],
+    optionIds: ["extra-stand", "diorama", "large-stand-15", "large-stand-20", "large-stand-30", "express"],
     image: "/portfolio-firmarpoint-stand.webp",
     imageAlt: "An acrylic stand of the racehorse Fermat Point with its jockey and handler in the winner's circle",
   },
@@ -180,10 +221,10 @@ export const PACKAGES: Package[] = [
     priceUsd: 149,
     priceFrom: false,
     physical: true,
-    oneLine: "Your winning photograph, designed as a fabric tapestry in the Japanese B2 style. No frame needed.",
+    oneLine: `Your winning photograph, designed as a ${TAPESTRY_SIZE_LABEL} fabric tapestry in the Japanese style. No frame needed.`,
     includes: [
       "One tapestry design by a racehorse owner and designer",
-      "One fabric tapestry, ready to hang",
+      `One ${TAPESTRY_SIZE_LABEL} fabric tapestry, ready to hang`,
       "Your horse's name set large in katakana",
       "A racing-record table in the design",
       "Digital proof with two revision rounds",
