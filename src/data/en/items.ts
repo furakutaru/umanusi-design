@@ -137,7 +137,7 @@ export const EN_ITEMS: Record<ItemSlug, EnItemContent> = {
       {
         question: "What is the diorama type?",
         answer:
-          "A stand with a saddlecloth-number base that shows the record of the day: the date, the racecourse and the time.",
+          `A stand with a saddlecloth-number base that shows the record of the day: the date, the racecourse and the time. It is ${formatOptionPrice(OPTIONS.diorama)} for the set, with all five stands made as the diorama type.`,
       },
       {
         question: "What size are the stands?",

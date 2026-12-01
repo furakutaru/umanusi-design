@@ -119,7 +119,8 @@ export const OPTIONS: Record<OptionId, PackageOption> = {
   diorama: {
     id: "diorama",
     name: "Diorama type",
-    detail: "A saddlecloth-number base that carries the date, the racecourse and the time.",
+    detail:
+      "A saddlecloth-number base that carries the date, the racecourse and the time, on all five stands. Priced per set, not per stand.",
     priceUsd: 30,
   },
   "large-stand-15": {
