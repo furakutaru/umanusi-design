@@ -26,6 +26,7 @@ export default function EnOrderPage() {
   const [website, setWebsite] = useState(""); // honeypot
   const [agree, setAgree] = useState(false);
   const [picked, setPicked] = useState<Partial<Record<OptionId, number>>>({});
+  const [formError, setFormError] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "redirecting" | "done" | "error">("idle");
 
   // 静的ページのまま ?package= を読むため、useSearchParams ではなく location を使う
@@ -75,6 +76,14 @@ export default function EnOrderPage() {
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     if (status === "submitting" || status === "redirecting") return;
+
+    // ブラウザ標準の入力チェックは端末の言語で出るため、ここで英語のメッセージを出す
+    const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!packageId) return setFormError(ORDER_PAGE.errorPackage);
+    if (!horseName.trim()) return setFormError(ORDER_PAGE.errorHorse);
+    if (!EMAIL_PATTERN.test(email.trim())) return setFormError(ORDER_PAGE.errorEmail);
+    if (!agree) return setFormError(ORDER_PAGE.errorAgree);
+    setFormError("");
     setStatus("submitting");
 
     try {
@@ -134,7 +143,7 @@ export default function EnOrderPage() {
         <h1 className="text-2xl font-bold text-gray-900 md:text-3xl">{ORDER_PAGE.h1}</h1>
         <p className="mt-3 text-sm leading-6 text-gray-600">{ORDER_PAGE.lead}</p>
 
-        <form onSubmit={handleSubmit} onFocus={handleFormStart} className="mt-8 flex flex-col gap-6">
+        <form noValidate onSubmit={handleSubmit} onFocus={handleFormStart} className="mt-8 flex flex-col gap-6">
           <label className="flex flex-col gap-1.5">
             <span className="text-sm font-semibold text-gray-800">
               {ORDER_PAGE.packageLabel} <span className="text-red-600">{ORDER_PAGE.required}</span>
@@ -271,6 +280,11 @@ export default function EnOrderPage() {
             </span>
           </label>
 
+          {formError && (
+            <p role="alert" className="text-sm text-red-600">
+              {formError}
+            </p>
+          )}
           {status === "error" && <p className="text-sm text-red-600">{ORDER_PAGE.error}</p>}
 
           <button

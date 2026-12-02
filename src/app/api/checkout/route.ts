@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { Stripe } from "stripe";
-import { SITE_URL, getPackage } from "@/data/en/catalog";
+import { getPackage } from "@/data/en/catalog";
 import { parseOptions } from "@/lib/enOrderOptions";
 import { OPTION_PRICE_IDS, PACKAGE_PRICE_IDS, isConfiguredPriceId } from "@/data/en/stripePrices";
 
@@ -43,7 +43,8 @@ export async function POST(req: Request) {
 
   // キー未設定でもビルドが通るよう、クライアントはリクエスト時に作る。
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
-  const domain = process.env.DOMAIN ?? SITE_URL;
+  // 戻り先は、いま使われているサイト自身（本番・プレビュー・ローカルで自動で変わる）。DOMAIN で上書きできる。
+  const domain = process.env.DOMAIN ?? new URL(req.url).origin;
 
   // mode は一回払い。success_url / cancel_url は英語版のサンクス／キャンセルページ。
   const sessionParams = {

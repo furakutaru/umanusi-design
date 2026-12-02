@@ -148,6 +148,10 @@ export const ORDER_PAGE = {
   submitting: "Sending…",
   redirecting: "Taking you to checkout…",
   error: "Something went wrong. Please try again in a moment.",
+  errorPackage: "Please choose a package.",
+  errorHorse: "Please enter your horse's name.",
+  errorEmail: "Please enter a valid email address.",
+  errorAgree: "Please tick the box to confirm you have read the terms of sale.",
   doneHeading: "Thank you — we have your order request.",
   doneBody:
     "We will email you shortly to confirm your request. If you do not see our email, please check your spam folder.",
