@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { Stripe } from "stripe";
 import { getPackage } from "@/data/en/catalog";
 import { parseOptions } from "@/lib/enOrderOptions";
-import { OPTION_PRICE_IDS, PACKAGE_PRICE_IDS, isConfiguredPriceId } from "@/data/en/stripePrices";
+import { getPriceIds, isConfiguredPriceId } from "@/data/en/stripePrices";
 
 // Stripe Checkout（ホスト型ページ）。API バージョンは指定しない。
 // body: { packageId: string, options?: { id: string, quantity?: number }[], email?: string, horseName?: string }
@@ -21,18 +21,25 @@ export async function POST(req: Request) {
   if (!parsed.ok) return NextResponse.json({ ok: false, error: parsed.error }, { status: 400 });
   const picked = parsed.picked;
 
+  if (!process.env.STRIPE_SECRET_KEY) {
+    console.error("Stripe is not configured (STRIPE_SECRET_KEY missing)");
+    return NextResponse.json({ ok: false, error: "not_configured" }, { status: 503 });
+  }
+  // キーがテストか本番かで、使う Price ID の表が切り替わる
+  const priceIds = getPriceIds(process.env.STRIPE_SECRET_KEY);
+
   // 見積り扱い（Price なし）のオプションはここでは決済できない
   const lineItems: { price: string; quantity: number }[] = [
-    { price: PACKAGE_PRICE_IDS[pkg.id], quantity: 1 },
+    { price: priceIds.packages[pkg.id], quantity: 1 },
   ];
   for (const [id, quantity] of picked) {
-    const price = OPTION_PRICE_IDS[id];
+    const price = priceIds.options[id];
     if (!price) return NextResponse.json({ ok: false, error: "quote_required" }, { status: 400 });
     lineItems.push({ price, quantity });
   }
 
-  if (!process.env.STRIPE_SECRET_KEY || !lineItems.every((li) => isConfiguredPriceId(li.price))) {
-    console.error("Stripe is not configured (secret key or Price IDs missing)");
+  if (!lineItems.every((li) => isConfiguredPriceId(li.price))) {
+    console.error("Stripe Price IDs are not configured");
     return NextResponse.json({ ok: false, error: "not_configured" }, { status: 503 });
   }
 
