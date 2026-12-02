@@ -1,4 +1,8 @@
-import { LEAD_TIME_SENTENCE, REGION_SENTENCE, REVISION_ROUNDS } from "./catalog";
+import {
+  LEAD_TIME_SENTENCE,
+  REGION_SENTENCE,
+  REVISION_ROUNDS,
+} from "./catalog";
 
 export interface EnFaq {
   question: string;
@@ -18,7 +22,7 @@ export const HOME_FAQ: EnFaq[] = [
   {
     question: "How do I pay?",
     answer:
-      "After you start an order, we confirm the details by email and send a PayPal invoice. You can pay by card or PayPal. This site does not collect your address or card details.",
+      "You pay on Stripe's secure checkout page when you place your order — by card, Apple Pay or Google Pay. This site does not collect your address or card details.",
   },
   {
     question: "How long does an order take?",

@@ -226,13 +226,14 @@ export const PACKAGES: Package[] = [
       "One tapestry design by a racehorse owner and designer",
       `One ${TAPESTRY_SIZE_LABEL} fabric tapestry, ready to hang`,
       "Your horse's name set large in katakana",
-      "A racing-record table in the design",
+      "A racing-record table in the design if you want one, at no extra charge",
       "Digital proof with two revision rounds",
       "Standard tracked international shipping",
     ],
     optionIds: ["express"],
-    image: "/en/tapestry-scene.webp",
-    imageAlt: "Design concept: a tall fabric tapestry of a galloping racehorse hanging in a tack room",
+    image: "/en/tapestry-b2.webp",
+    imageAlt:
+      "Design concept for a B2 fabric tapestry: a galloping racehorse and jockey, with the horse's name set large in vertical katakana and in capitals along the bottom",
   },
   {
     id: "logo",
@@ -254,9 +255,16 @@ export const PACKAGES: Package[] = [
   },
 ];
 
-// PayPal 決済リンク。空文字の間は CTA が注文フォーム（/en/order）に向く。
-// URL を入れるとそのパッケージの CTA が PayPal ボタンに切り替わる。
-export const PAYPAL_LINKS: Record<PackageId, string> = {
+// 決済まわりの表記はここだけで管理する。現在は Stripe（カード決済）。
+export const PAYMENT_PROVIDER = "Stripe";
+/** 「何で払えるか」。"You can pay ___." "Payment ___" の形で使う。 */
+export const PAYMENT_METHODS_PHRASE = "by card, Apple Pay or Google Pay";
+/** 配送先住所を入力してもらう場所。"taken on ___" の形で使う。 */
+export const PAYMENT_CHECKOUT_PHRASE = `the ${PAYMENT_PROVIDER} checkout page`;
+
+// 決済リンク（Stripe Payment Link など）。空文字の間は CTA が注文フォーム（/en/order）に向く。
+// URL を入れるとそのパッケージの CTA が決済ボタンに切り替わる。
+export const PAYMENT_LINKS: Record<PackageId, string> = {
   "trading-card": "",
   "acrylic-stand": "",
   "otaku-set": "",

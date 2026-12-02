@@ -12,6 +12,7 @@ import {
   PACKAGES,
   PRICE_BASIS,
   REGION_SENTENCE,
+  TAPESTRY_SIZE_LABEL,
   formatPackagePrice,
   getPackage,
 } from "@/data/en/catalog";
@@ -94,32 +95,21 @@ const ItemVisual = ({ slug }: { slug: ItemSlug }) => {
 
   if (slug === "tapestry") {
     return (
-      <div className="grid grid-cols-1 items-start gap-8 rounded-lg bg-neutral-900 p-6 sm:grid-cols-2 md:p-10">
-        <figure className="mx-auto w-full max-w-[260px]">
+      <div className="rounded-lg bg-neutral-900 p-6 md:p-10">
+        <figure className="mx-auto w-full max-w-[340px]">
           <TapestrySway>
             <Image
-              src="/en/tapestry-design.webp"
-              alt="Design concept for a tall fabric tapestry: a galloping racehorse with its name in large katakana and a racing-record table"
-              width={1120}
-              height={2240}
-              sizes="260px"
+              src="/en/tapestry-b2.webp"
+              alt={alt}
+              width={1312}
+              height={1856}
+              sizes="340px"
               priority
               className="h-auto w-full"
             />
           </TapestrySway>
-          <figcaption className="mt-4 text-center text-xs uppercase tracking-wider text-gray-400">Design concept</figcaption>
-        </figure>
-        <figure className="mx-auto w-full max-w-[260px]">
-          <Image
-            src="/en/tapestry-scene.webp"
-            alt={alt}
-            width={1120}
-            height={2240}
-            sizes="260px"
-            className="h-auto w-full rounded"
-          />
           <figcaption className="mt-4 text-center text-xs uppercase tracking-wider text-gray-400">
-            Design concept, shown in a tack room
+            {`Design concept · ${TAPESTRY_SIZE_LABEL}`}
           </figcaption>
         </figure>
       </div>
@@ -254,7 +244,7 @@ export default async function EnItemPage({ params }: PageProps) {
           <div className="mt-12 flex flex-col items-center gap-3">
             <OrderCta location={`en_item_${slug}_bottom`} packageId={pkg.id} />
             <p className="text-center text-sm text-gray-500">
-              No address or card details here. We confirm by email and send a PayPal invoice.{" "}
+              No address or card details here. You pay on Stripe&apos;s secure checkout page.{" "}
               <Link href="/en/terms" className="underline underline-offset-4">
                 Terms of sale
               </Link>

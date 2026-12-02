@@ -1,6 +1,14 @@
 // 英語セクションの文章。JSX に直接書くと lint（react/no-unescaped-entities）に掛かるため、
 // 引用符やアポストロフィを含む文はここに文字列として置く。
-import { LEAD_TIME_SENTENCE, PRICE_BASIS, REGION_SENTENCE, REVISION_ROUNDS } from "./catalog";
+import {
+  LEAD_TIME_SENTENCE,
+  PAYMENT_CHECKOUT_PHRASE,
+  PAYMENT_METHODS_PHRASE,
+  PAYMENT_PROVIDER,
+  PRICE_BASIS,
+  REGION_SENTENCE,
+  REVISION_ROUNDS,
+} from "./catalog";
 
 export const BRAND = {
   name: "UMANUSI Design",
@@ -22,7 +30,7 @@ export const HOME = {
     "Designed by an active racehorse owner",
     "Prices include design, production and standard international shipping",
     "Digital proof before production — nothing is printed without your approval",
-    "Payment by card or PayPal",
+    `Payment ${PAYMENT_METHODS_PHRASE}, through ${PAYMENT_PROVIDER}`,
   ],
   definitionHeading: "What is UMANUSI Design?",
   packagesHeading: "What can I order for my own racehorse?",
@@ -49,8 +57,8 @@ export const HOME = {
       body: "Choose a package and tell us your horse's name and your email. We do not ask for an address or a card number on this site.",
     },
     {
-      title: "Confirm and pay",
-      body: "We confirm the details by email and send a PayPal invoice. You can pay by card or PayPal.",
+      title: "Pay securely",
+      body: `You pay on ${PAYMENT_CHECKOUT_PHRASE}, ${PAYMENT_METHODS_PHRASE}. Your shipping address is taken there too.`,
     },
     {
       title: "Send photos, approve the proof",
@@ -120,21 +128,33 @@ export const ORDER_PAGE = {
     "Start an order with UMANUSI Design. Choose a package and give your horse's name and your email. No address and no payment details are collected on this site.",
   h1: "Start your order",
   lead:
-    "Three fields. We reply by email to confirm the details and send a PayPal invoice — you can pay by card or PayPal.",
+    `Three fields. For a package, you then go straight to ${PAYMENT_CHECKOUT_PHRASE} to pay ${PAYMENT_METHODS_PHRASE}. For a quote, we reply by email.`,
   packageLabel: "Package",
   packagePlaceholder: "Choose one",
+  optionsLabel: "Options (optional)",
+  quantityLabel: "How many?",
+  quotedOptionNote:
+    "The extra-large (30 cm) stand size is quoted individually. Reply to your confirmation email and we will quote it.",
+  totalLabel: "Total",
+  totalFromLabel: "From",
   horseLabel: "Your horse's name",
   emailLabel: "Your email",
   required: "required",
   note:
-    "We do not collect your address or payment details here. Your shipping address is taken on the PayPal side when you pay.",
+    `We do not collect your address or payment details here. Your shipping address is taken on ${PAYMENT_CHECKOUT_PHRASE} when you pay.`,
   agree: "I have read the terms of sale.",
   submit: "Send",
+  submitPay: "Continue to payment",
   submitting: "Sending…",
+  redirecting: "Taking you to checkout…",
   error: "Something went wrong. Please try again in a moment.",
+  errorPackage: "Please choose a package.",
+  errorHorse: "Please enter your horse's name.",
+  errorEmail: "Please enter a valid email address.",
+  errorAgree: "Please tick the box to confirm you have read the terms of sale.",
   doneHeading: "Thank you — we have your order request.",
   doneBody:
-    "We will email you to confirm the details and send a PayPal invoice. If you do not see our email, please check your spam folder.",
+    "We will email you shortly to confirm your request. If you do not see our email, please check your spam folder.",
   doneBack: "Back to the top page",
 };
 
