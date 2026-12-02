@@ -221,10 +221,10 @@ export default function EnHomePage() {
           <figure className="mx-auto w-full max-w-[300px] lg:col-span-5">
             <TapestrySway>
               <Image
-                src="/en/tapestry-design.webp"
-                alt="Design concept for a tall fabric tapestry: a galloping racehorse with its name in large katakana and a racing-record table"
-                width={1120}
-                height={2240}
+                src="/en/tapestry-b2.webp"
+                alt={getPackage("tapestry")?.imageAlt ?? ""}
+                width={1312}
+                height={1856}
                 sizes="300px"
                 className="h-auto w-full"
               />

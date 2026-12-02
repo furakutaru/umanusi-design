@@ -2,7 +2,7 @@
 import React from "react";
 import Link from "next/link";
 import { sendEvent } from "@/lib/analytics";
-import { ORDER_PATH, PAYPAL_LINKS, orderHref, type EnquiryId, type PackageId } from "@/data/en/catalog";
+import { ORDER_PATH, PAYMENT_LINKS, orderHref, type EnquiryId, type PackageId } from "@/data/en/catalog";
 
 interface OrderCtaProps {
   location: string;
@@ -25,23 +25,23 @@ const VARIANT_CLASSES: Record<NonNullable<OrderCtaProps["variant"]>, string> = {
 };
 
 function isPackageId(id: string): id is PackageId {
-  return id in PAYPAL_LINKS;
+  return id in PAYMENT_LINKS;
 }
 
-// PayPal リンクが設定されているパッケージは PayPal へ、未設定なら注文フォームへ。
+// 決済リンクが設定されているパッケージは決済ページへ、未設定なら注文フォームへ。
 export const OrderCta = ({ location, packageId, variant = "primary", label, className = "" }: OrderCtaProps) => {
-  const paypalUrl = packageId && isPackageId(packageId) ? PAYPAL_LINKS[packageId] : "";
+  const paymentUrl = packageId && isPackageId(packageId) ? PAYMENT_LINKS[packageId] : "";
   const classes = `${VARIANT_CLASSES[variant]} ${className}`;
 
   const handleClick = () => {
     sendEvent("contact_form_click", { location });
-    sendEvent("cta_click", { location, package: packageId, destination: paypalUrl ? "paypal" : "order_form" });
+    sendEvent("cta_click", { location, package: packageId, destination: paymentUrl ? "payment_link" : "order_form" });
   };
 
-  if (paypalUrl) {
+  if (paymentUrl) {
     return (
-      <a href={paypalUrl} onClick={handleClick} className={classes} rel="noopener noreferrer">
-        {label ?? "Pay with PayPal"}
+      <a href={paymentUrl} onClick={handleClick} className={classes} rel="noopener noreferrer">
+        {label ?? "Pay now"}
       </a>
     );
   }

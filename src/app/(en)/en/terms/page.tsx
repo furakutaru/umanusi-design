@@ -2,7 +2,11 @@ import React from "react";
 import Link from "next/link";
 import { enMetadata } from "@/lib/enMetadata";
 import { TERMS_META, TERMS_SECTIONS } from "@/data/en/terms";
-import { LEAD_TIME_WEEKS, REGIONS, REVISION_ROUNDS } from "@/data/en/catalog";
+import {
+  LEAD_TIME_WEEKS,
+  REGIONS,
+  REVISION_ROUNDS,
+} from "@/data/en/catalog";
 
 export const metadata = enMetadata({
   title: TERMS_META.title,
@@ -16,8 +20,8 @@ const SUMMARY = [
   { label: "Proof", value: "Digital proof; nothing is produced before your approval" },
   { label: "Revisions", value: `${REVISION_ROUNDS} rounds included` },
   { label: "Returns", value: "Not accepted for personalised items; defective items are remade" },
-  { label: "Payment", value: "PayPal invoice by email (card or PayPal)" },
-  { label: "Shipping address", value: "Taken by PayPal at payment; not collected on this site" },
+  { label: "Payment", value: "Card payment through Stripe Checkout" },
+  { label: "Shipping address", value: "Taken by Stripe at payment; not stored on this site" },
   { label: "Sample use", value: "Only if you opt in" },
 ];
 
@@ -63,6 +67,10 @@ export default function EnTermsPage() {
             Prices for every package and option are on the{" "}
             <Link href="/en/prices" className="font-bold text-red-600 underline underline-offset-4">
               prices page
+            </Link>
+            . How we handle your information is on the{" "}
+            <Link href="/en/privacy" className="font-bold text-red-600 underline underline-offset-4">
+              privacy page
             </Link>
             .
           </p>

@@ -6,6 +6,7 @@ import { OrderCta } from "./OrderCta";
 const LINKS = [
   { label: "Prices", href: "/en/prices" },
   { label: "Terms of sale", href: "/en/terms" },
+  { label: "Privacy", href: "/en/privacy" },
   { label: "Logo design", href: "/en/logo" },
 ];
 

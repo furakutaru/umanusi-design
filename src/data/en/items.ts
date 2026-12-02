@@ -191,10 +191,10 @@ export const EN_ITEMS: Record<ItemSlug, EnItemContent> = {
     h1: "How can I display my horse's winning photo without a frame?",
     tagline: "Hang it as it arrives.",
     answer:
-      `As a tapestry. UMANUSI Design turns your winning photograph into a ${TAPESTRY_SIZE_LABEL} fabric tapestry in the Japanese style, designed by a racehorse owner with your horse's name set large in katakana and a racing-record table. It needs no frame.`,
+      `As a tapestry. UMANUSI Design turns your winning photograph into a ${TAPESTRY_SIZE_LABEL} fabric tapestry in the Japanese style, designed by a racehorse owner with your horse's name set large in katakana. A racing-record table can be added to the design at no extra charge. It needs no frame.`,
     body: [
       "A B2 tapestry is the wall format of Japanese fan culture: printed fabric on a rod, light enough to fold into a parcel and ready to hang the day it arrives.",
-      "The images on this page are a design concept. The Winner's Tapestry is a new item for us, and we will show you a proof of your own design before anything is made.",
+      "The image on this page is a design concept. The Winner's Tapestry is a new item for us, and we will show you a proof of your own design before anything is made.",
     ],
     sample: {
       heading: "What goes on the tapestry",
@@ -205,15 +205,15 @@ export const EN_ITEMS: Record<ItemSlug, EnItemContent> = {
         { label: "Size", value: TAPESTRY_SIZE_LABEL },
         { label: "Name", value: "Set large in katakana" },
         { label: "Picture", value: "Designed from your winning photograph" },
-        { label: "Record table", value: "Age and sex, pedigree, career record" },
-        { label: "Connections", value: "Trainer and jockey" },
+        { label: "Record table", value: "Optional, no extra charge: age and sex, pedigree, career record" },
+        { label: "Connections", value: "Optional: trainer and jockey" },
       ],
     },
     needHeading: "What do you need from me?",
     need: [
       "Your winning photograph, with the right to use it",
       "Your horse's name, so we can set it in katakana",
-      "The record you want in the table",
+      "If you want a record table: the record to put in it",
     ],
     faq: [
       {
@@ -225,14 +225,19 @@ export const EN_ITEMS: Record<ItemSlug, EnItemContent> = {
         answer: "No. It is made to hang as it arrives.",
       },
       {
+        question: "Can the tapestry include my horse's racing record?",
+        answer:
+          "Yes, if you want it. A racing-record table can be set into the design at no extra charge. The design also works without one, as in the concept on this page.",
+      },
+      {
         question: "Why is the name written in katakana?",
         answer:
           "Katakana is the script Japanese racing uses for horse names. We set your horse's name in it as the main typography of the design.",
       },
       {
-        question: "Are the photos on this page a real tapestry?",
+        question: "Is the picture on this page a real tapestry?",
         answer:
-          "No. They are a design concept. We show you a digital proof of your own design before production.",
+          "No. It is a design concept. We show you a digital proof of your own design before production.",
       },
     ],
   },

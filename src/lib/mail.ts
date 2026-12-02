@@ -1,5 +1,5 @@
 // 送信できたら true、設定不足や API エラーで送れなかったら false を返す。
-async function sendMail(to: string, subject: string, text: string): Promise<boolean> {
+async function sendMail(to: string, subject: string, text: string, replyTo?: string): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.NOTIFY_FROM_EMAIL;
 
@@ -19,6 +19,7 @@ async function sendMail(to: string, subject: string, text: string): Promise<bool
       to,
       subject,
       text,
+      ...(replyTo ? { reply_to: replyTo } : {}),
     }),
   });
 
@@ -39,6 +40,12 @@ export async function sendNotificationMail(subject: string, text: string): Promi
   return sendMail(to, subject, text);
 }
 
-export async function sendConfirmationMail(to: string, subject: string, text: string): Promise<boolean> {
-  return sendMail(to, subject, text);
+// replyTo を渡すと、お客様の「返信」がそのアドレスに届く。
+export async function sendConfirmationMail(
+  to: string,
+  subject: string,
+  text: string,
+  replyTo?: string
+): Promise<boolean> {
+  return sendMail(to, subject, text, replyTo);
 }

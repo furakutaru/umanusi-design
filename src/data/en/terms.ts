@@ -1,4 +1,8 @@
-import { LEAD_TIME_SENTENCE, PRICE_BASIS, REGION_SENTENCE } from "./catalog";
+import {
+  LEAD_TIME_SENTENCE,
+  PRICE_BASIS,
+  REGION_SENTENCE,
+} from "./catalog";
 
 export interface TermsSection {
   id: string;
@@ -32,8 +36,8 @@ export const TERMS_SECTIONS: TermsSection[] = [
     id: "payment",
     heading: "How and when do I pay?",
     paragraphs: [
-      "After you start an order, we confirm the details by email and send a PayPal invoice. You can pay by card or PayPal. Work starts once payment is received.",
-      "This site does not collect or store your shipping address or card details. Your shipping address is taken on the PayPal side when you pay.",
+      `You pay when you place your order, on Stripe's secure checkout page. We accept cards, Apple Pay and Google Pay. Work starts once payment is received.`,
+      "This site does not collect or store your card details or shipping address. Both are taken by Stripe when you pay; we receive your shipping address from Stripe only to send your order.",
     ],
   },
   {
