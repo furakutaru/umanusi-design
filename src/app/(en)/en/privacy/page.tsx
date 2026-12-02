@@ -16,6 +16,11 @@ const COLLECTED = [
     use: "Replying to you about your order",
   },
   {
+    what: "Name, email address, country or region and message (plus horse name, deadline, reference link and preferred reply method if you add them)",
+    where: "The contact form on this site",
+    use: "Replying to you",
+  },
+  {
     what: "Card details",
     where: "Stripe's checkout page — never this site",
     use: "Payment, handled by Stripe",
@@ -86,7 +91,11 @@ export default function EnPrivacyPage() {
 
           <h2 className="mt-12 text-2xl font-bold text-gray-900">Questions</h2>
           <p className="mt-4 text-base leading-7 text-gray-700">
-            If you want to know what we hold about you, or want it deleted, email us at{" "}
+            If you want to know what we hold about you, or want it deleted, write to us on the{" "}
+            <Link href="/en/contact" className="font-bold text-red-600 underline underline-offset-4">
+              contact page
+            </Link>{" "}
+            or email{" "}
             <a href="mailto:ec.yuma@gmail.com" className="font-bold text-red-600 underline underline-offset-4">
               ec.yuma@gmail.com
             </a>{" "}

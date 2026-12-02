@@ -5,12 +5,17 @@ export const AIRTABLE_TABLE_INQUIRIES = "tbln6HTURFF1UHJ1h";
 // 「更新できる馬主名刺」専用フォームの書き込み先。相談・依頼フォームとはテーブル（必要に応じてベースも）を分ける。
 export const AIRTABLE_TABLE_MCARD = "tbl1INF4pFppRavnn";
 
+// 英語版の問い合わせ専用。日本語版の「問い合わせ」テーブルには書かない。
+export const AIRTABLE_EN_BASE_ID = "appppqotIvFGnZLTH";
+export const AIRTABLE_TABLE_EN_INQUIRIES = "tblwvcsiid3vcyqt8";
+
 export async function createAirtableRecord(
   tableId: string,
   fields: Record<string, unknown>,
-  baseIdOverride?: string
+  baseIdOverride?: string,
+  tokenOverride?: string
 ) {
-  const token = process.env.AIRTABLE_TOKEN;
+  const token = tokenOverride || process.env.AIRTABLE_TOKEN;
   const baseId = baseIdOverride || process.env.AIRTABLE_BASE_ID;
 
   if (!token || !baseId) {
