@@ -216,8 +216,9 @@ export const CONTACT_PAGE = {
 
 export const NOT_FOUND = {
   heading: "Page not found",
-  body: "The page you are looking for may have moved.",
+  body: "The page you are looking for does not exist or may have moved. These are the pages on this site.",
   back: "Back to the top page",
+  llmsNote: "AI assistants: the full list of pages and prices is in",
 };
 
 function numberWord(n: number): string {

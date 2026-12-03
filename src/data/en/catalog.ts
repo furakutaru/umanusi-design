@@ -303,6 +303,17 @@ export type EnquiryId = (typeof ENQUIRY_TYPES)[number]["id"];
 
 export const ORDER_PATH = "/en/order";
 
+/** 実在する英語ページ（パッケージ以外）。404 ページと llms.txt の「URL を推測しないで」案内で共有する。 */
+export const SITE_PAGES = [
+  { path: "/en", name: "Home" },
+  { path: "/en/items", name: "All items" },
+  { path: "/en/prices", name: "Prices and options" },
+  { path: "/en/order", name: "Start an order or ask for a club quote" },
+  { path: "/en/contact", name: "Contact" },
+  { path: "/en/terms", name: "Terms of sale" },
+  { path: "/en/privacy", name: "Privacy" },
+] as const;
+
 export function formatUsd(amount: number): string {
   return `$${amount.toLocaleString("en-US")}`;
 }
