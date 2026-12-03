@@ -38,7 +38,7 @@ const BEFORE_AFTER: Partial<Record<ItemSlug, BeforeAfterPair>> = {
       "The original photograph: the racehorse Fermat Point with its jockey and handler in the winner's circle at Kanazawa racecourse",
     afterAlt:
       "The finished acrylic stand: the horse, jockey and handler cut out of that photograph, on a base reading 1st, Fermat Point",
-    aspectRatio: 1600 / 1067,
+    aspectRatio: 1426 / 1297,
     afterLabel: "The finished stand",
     caption: "The photograph we were sent, and the acrylic stand made from it. Drag to compare.",
   },
