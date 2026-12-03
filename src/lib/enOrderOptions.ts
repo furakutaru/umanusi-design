@@ -8,7 +8,7 @@ export const EXCLUSIVE_GROUPS: OptionId[][] = [
   ["large-stand-15", "large-stand-20", "large-stand-30"],
 ];
 
-/** 数量を持てるのは Extra acrylic stand（1個あたり）だけ。 */
+/** 数量を持てるのは Extra acrylic stands（1個あたり。+1 で 1 個増える）だけ。 */
 export function maxQuantity(id: OptionId): number {
   return id === "extra-stand" ? MAX_EXTRA_STANDS : 1;
 }
