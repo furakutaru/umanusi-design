@@ -96,23 +96,12 @@ export default function EnOrderPage() {
 
       sendEvent("contact_form_submit", { form: "en_order", package: packageId });
 
-      // パッケージ注文は Stripe Checkout へ。見積り系、または Checkout を作れなかったときは従来どおりメール対応。
-      if (isPackage) {
-        try {
-          const checkout = await fetch("/api/checkout", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ packageId, email, horseName, options: optionList }),
-          });
-          const data = checkout.ok ? await checkout.json() : null;
-          if (data?.url) {
-            setStatus("redirecting");
-            window.location.assign(data.url);
-            return;
-          }
-        } catch {
-          // 下の done 画面へ
-        }
+      // パッケージ注文は、サーバーが作った Stripe Checkout へ。見積り系、または Checkout を作れなかったときは、メール対応の完了画面。
+      const data = (await res.json().catch(() => null)) as { url?: string } | null;
+      if (data?.url) {
+        setStatus("redirecting");
+        window.location.assign(data.url);
+        return;
       }
       setStatus("done");
     } catch {

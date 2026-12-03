@@ -61,7 +61,7 @@ export function buildEnLlmsSection(): string {
     "- Personalised items cannot be returned. Defective items are remade.",
     "- The customer confirms the right to use the photographs sent. Items are made of the customer's own horse only.",
     "- Finished items are used as samples only if the customer opts in.",
-    `- Full terms: ${SITE_URL}/en/terms. Privacy: ${SITE_URL}/en/privacy. Full price list: ${SITE_URL}/en/prices.`,
+    `- Full terms: ${SITE_URL}/en/terms. Privacy: ${SITE_URL}/en/privacy. Contact form: ${SITE_URL}/en/contact. Full price list: ${SITE_URL}/en/prices.`,
     "",
     "### Frequently asked questions",
     "",

@@ -158,6 +158,60 @@ export const ORDER_PAGE = {
   doneBack: "Back to the top page",
 };
 
+// 「海外問い合わせ」テーブルの選択肢と完全一致させる（表記を変えると Airtable が拒否する）
+export const CONTACT_TOPICS = [
+  "Trading Card",
+  "Acrylic Stand",
+  "OTAKU SET",
+  "Winner's Tapestry",
+  "Logo design",
+  "Club or syndicate quote",
+  "Social media graphics",
+  "Custom request",
+  "Other / not sure",
+] as const;
+
+export const CONTACT_METHODS = ["Email", "X DM", "Instagram DM"] as const;
+
+export const CONTACT_PAGE = {
+  metaTitle: "Contact",
+  metaDescription:
+    "Questions about UMANUSI Design, a custom request, or a quote for your club. Write to us and we will reply by email.",
+  h1: "Contact us",
+  lead: "Questions before you order, a custom request, or a quote for your club. We reply by email. Ready to order? Use the order page instead.",
+  topicLabel: "What would you like to talk about?",
+  topicHint: "Choose all that apply.",
+  nameLabel: "Your name",
+  emailLabel: "Your email",
+  horseLabel: "Horse's name",
+  countryLabel: "Country or region",
+  messageLabel: "Your message",
+  messageHint: "The more detail you share, the faster we can reply.",
+  deadlineLabel: "Preferred deadline or event date",
+  deadlinePlaceholder: "e.g. before my horse's retirement in March",
+  referenceLabel: "Reference URL",
+  referenceHint: "A link to a photo, a race result, or a design you like.",
+  methodLabel: "How should we reply?",
+  methodPlaceholder: "No preference",
+  optional: "optional",
+  required: "required",
+  agree: "I agree that you use my message and email to reply to me, as described in the",
+  agreeLink: "privacy page",
+  submit: "Send",
+  submitting: "Sending…",
+  error: "Something went wrong. Please try again in a moment, or email ec.yuma@gmail.com.",
+  errorTopic: "Please choose at least one topic.",
+  errorName: "Please enter your name.",
+  errorEmail: "Please enter a valid email address.",
+  errorCountry: "Please enter your country or region.",
+  errorMessage: "Please write your message.",
+  errorUrl: "Please enter a valid URL, starting with http:// or https://.",
+  errorAgree: "Please tick the box to confirm you agree.",
+  doneHeading: "Thank you — we have your message.",
+  doneBody: "We will reply by email. If you do not see our reply, please check your spam folder.",
+  doneBack: "Back to the top page",
+};
+
 export const NOT_FOUND = {
   heading: "Page not found",
   body: "The page you are looking for may have moved.",
