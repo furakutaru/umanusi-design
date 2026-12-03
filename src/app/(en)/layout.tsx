@@ -36,6 +36,9 @@ export default function EnRootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <link rel="describedby" href={`${SITE_URL}/llms.txt`} type="text/plain" />
+      </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <UtmCapture />
         <EnHeader />

@@ -4,6 +4,7 @@ import { enMetadata } from "@/lib/enMetadata";
 import { graph, organizationJsonLd, productJsonLd, serviceJsonLd } from "@/lib/enJsonLd";
 import { PRICES_PAGE } from "@/data/en/copy";
 import {
+  BULK_QUOTE_NOTE,
   LEAD_TIME_SENTENCE,
   PACKAGES,
   REGION_SENTENCE,
@@ -44,6 +45,7 @@ export default function EnPricesPage() {
           <p className="mt-4 max-w-[75ch] text-base leading-7 text-gray-700 md:text-lg md:leading-8">
             {`${priceSummary}. ${PRICES_PAGE.lead}`}
           </p>
+          <p className="mt-3 max-w-[75ch] text-base leading-7 text-gray-700">{BULK_QUOTE_NOTE}</p>
 
           <h2 className="mt-12 text-2xl font-bold text-black md:text-3xl">{PRICES_PAGE.packagesHeading}</h2>
           <div className="mt-6">

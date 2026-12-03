@@ -1,6 +1,7 @@
 // 英語セクションの文章。JSX に直接書くと lint（react/no-unescaped-entities）に掛かるため、
 // 引用符やアポストロフィを含む文はここに文字列として置く。
 import {
+  BULK_QUOTE_NOTE,
   LEAD_TIME_SENTENCE,
   PAYMENT_CHECKOUT_PHRASE,
   PAYMENT_METHODS_PHRASE,
@@ -71,15 +72,15 @@ export const HOME = {
   ],
   syndicateHeading: "Can a syndicate or racing club order for its members?",
   syndicateBody:
-    "Yes, in two ways. Neither needs the club to hold stock.",
+    "Yes. The club collects its members' requests and places one order as the organisation, and pays for it. The club does not need to hold stock. Individual members can also order at the standard prices.",
   syndicatePoints: [
     {
-      title: "Member-direct ordering",
-      body: "Your members order their own horse's items from us directly. There is no cost and no stock for the club.",
+      title: "One order for the whole club",
+      body: "The club or stable gathers its members' wishes and orders once. We can quote for invoice payment and made-to-order production, with one delivery.",
     },
     {
-      title: "Club orders and stable sets",
-      body: "One order for the club or the stable, quoted to your numbers. Ask for a quote.",
+      title: "Quoted to your numbers",
+      body: BULK_QUOTE_NOTE,
     },
   ],
   syndicateCta: "Ask for a club quote",
@@ -132,7 +133,8 @@ export const ORDER_PAGE = {
   packageLabel: "Package",
   packagePlaceholder: "Choose one",
   optionsLabel: "Options (optional)",
-  quantityLabel: "How many?",
+  quantityLabel: "How many extra stands?",
+  standTotal: (extra: number) => `Each adds one stand: 5 + ${extra} = ${5 + extra} stands in total.`,
   quotedOptionNote:
     "The extra-large (30 cm) stand size is quoted individually. Reply to your confirmation email and we will quote it.",
   totalLabel: "Total",

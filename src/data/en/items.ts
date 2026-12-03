@@ -86,7 +86,7 @@ export const EN_ITEMS: Record<ItemSlug, EnItemContent> = {
       {
         question: "Do the cards come in sealed packs?",
         answer:
-          "No. A standard order is 100 loose cards of your design. Pack production is only considered for large syndicate orders.",
+          "No. A standard order is 100 loose cards of your design. Pack production is only considered for large syndicate orders, which are quoted individually.",
       },
       {
         question: "What is the Digital Edition?",
@@ -174,12 +174,12 @@ export const EN_ITEMS: Record<ItemSlug, EnItemContent> = {
       },
       {
         question: "Can I add more cards or stands?",
-        answer: "Yes. You can raise the cards to 200 or 500, and add extra stands one at a time.",
+        answer: "Yes. You can raise the cards to 200 or 500, and add extra stands one at a time: each extra stand adds one to the five in the set.",
       },
       {
         question: "Is this a good gift for a syndicate member?",
         answer:
-          "Yes. Members can order their own horse's set directly, and clubs can ask for a quote for a group order.",
+          "Yes. A club can collect its members' requests and place one order, quoted to your numbers. Individual members can also order at the standard price.",
       },
     ],
   },

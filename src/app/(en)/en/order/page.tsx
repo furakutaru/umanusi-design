@@ -6,6 +6,7 @@ import { sendEvent } from "@/lib/analytics";
 import {
   ENQUIRY_TYPES,
   OPTIONS,
+  OPTION_UNIT_LABEL,
   PACKAGES,
   formatPackagePrice,
   formatUsd,
@@ -173,7 +174,10 @@ export default function EnOrderPage() {
                       />
                       <span className="flex-1">
                         <span className="font-semibold">{option.name}</span>{" "}
-                        <span className="text-gray-600">+{formatUsd(option.priceUsd ?? 0)}</span>
+                        <span className="text-gray-600">
+                          +{formatUsd(option.priceUsd ?? 0)}
+                          {option.unit === "order" ? "" : ` ${OPTION_UNIT_LABEL[option.unit]}`}
+                        </span>
                         <span className="mt-0.5 block text-xs text-gray-500">{option.detail}</span>
                       </span>
                     </label>
@@ -191,6 +195,7 @@ export default function EnOrderPage() {
                           }}
                           className="w-20 rounded-lg border border-gray-300 px-3 py-1.5 text-sm"
                         />
+                        <span className="text-xs text-gray-500">{`${ORDER_PAGE.standTotal(quantity)}`}</span>
                       </label>
                     )}
                   </div>

@@ -59,12 +59,23 @@ export type OptionId =
   | "large-stand-30"
   | "express";
 
+/** 追加料金の単位。"stand" は 1 個ごと、"set" は 5 個すべてに対して 1 回、"order" は注文 1 件につき 1 回。 */
+export type OptionUnit = "stand" | "set" | "order";
+
+export const OPTION_UNIT_LABEL: Record<OptionUnit, string> = {
+  stand: "each",
+  set: "per set",
+  order: "per order",
+};
+
 export interface PackageOption {
   id: OptionId;
   name: string;
   detail: string;
   /** 追加料金（USD）。null は個別見積り。 */
   priceUsd: number | null;
+  /** 料金がかかる単位。商品の数量が増えるのか、1 回だけの追加なのかを明示するために使う。 */
+  unit: OptionUnit;
 }
 
 export interface Package {
@@ -89,32 +100,37 @@ export const OPTIONS: Record<OptionId, PackageOption> = {
   "cards-200": {
     id: "cards-200",
     name: "200 cards instead of 100",
-    detail: "Same design, 200 cards in total.",
+    detail: "Same design, 200 cards in total (not 200 extra).",
     priceUsd: 15,
+    unit: "order",
   },
   "cards-500": {
     id: "cards-500",
     name: "500 cards instead of 100",
-    detail: "Same design, 500 cards in total.",
+    detail: "Same design, 500 cards in total (not 500 extra).",
     priceUsd: 35,
+    unit: "order",
   },
   "top-loader": {
     id: "top-loader",
     name: "Top loader",
     detail: "A rigid top loader for your showpiece card.",
     priceUsd: 10,
+    unit: "order",
   },
   "serial-seal": {
     id: "serial-seal",
     name: "Serial-numbered seal",
     detail: "A numbered holographic seal that closes the top loader.",
     priceUsd: 15,
+    unit: "order",
   },
   "extra-stand": {
     id: "extra-stand",
-    name: "Extra acrylic stand",
-    detail: "One more stand of the same design.",
+    name: "Extra acrylic stands",
+    detail: "Each one adds one more stand of the same design to the five in the set (5 + n stands in total).",
     priceUsd: 12,
+    unit: "stand",
   },
   diorama: {
     id: "diorama",
@@ -122,30 +138,35 @@ export const OPTIONS: Record<OptionId, PackageOption> = {
     detail:
       "A saddlecloth-number base that carries the date, the racecourse and the time, on all five stands. Priced per set, not per stand.",
     priceUsd: 30,
+    unit: "set",
   },
   "large-stand-15": {
     id: "large-stand-15",
     name: `Medium size (${STAND_MEDIUM_SIZE_LABEL})`,
     detail: `All five stands made at ${STAND_MEDIUM_SIZE_LABEL}. Priced per set, not per stand.`,
     priceUsd: 30,
+    unit: "set",
   },
   "large-stand-20": {
     id: "large-stand-20",
     name: `Large size (${STAND_LARGE_SIZE_LABEL})`,
     detail: `All five stands made at ${STAND_LARGE_SIZE_LABEL}. Priced per set, not per stand.`,
     priceUsd: 60,
+    unit: "set",
   },
   "large-stand-30": {
     id: "large-stand-30",
     name: `Extra-large size (${STAND_EXTRA_LARGE_SIZE_LABEL})`,
     detail: `All five stands made at ${STAND_EXTRA_LARGE_SIZE_LABEL}. Priced to your order.`,
     priceUsd: null,
+    unit: "set",
   },
   express: {
     id: "express",
     name: "Express shipping",
     detail: "Faster tracked delivery in place of standard shipping.",
     priceUsd: 25,
+    unit: "order",
   },
 };
 
@@ -291,7 +312,9 @@ export function formatPackagePrice(pkg: Package): string {
 }
 
 export function formatOptionPrice(option: PackageOption): string {
-  return option.priceUsd === null ? "Quoted with your order" : `+${formatUsd(option.priceUsd)}`;
+  if (option.priceUsd === null) return "Quoted with your order";
+  const unit = option.unit === "order" ? "" : ` ${OPTION_UNIT_LABEL[option.unit]}`;
+  return `+${formatUsd(option.priceUsd)}${unit}`;
 }
 
 export function getPackage(id: string): Package | undefined {
@@ -316,3 +339,15 @@ export const PRICE_BASIS =
   "Prices are in US dollars and include design, production and standard tracked international shipping. For orders to the United States, duties are included in the price.";
 
 export const LEAD_TIME_SENTENCE = `Most orders ship in ${LEAD_TIME_WEEKS.min}–${LEAD_TIME_WEEKS.max} weeks.`;
+
+/** 標準価格は小ロット注文向け。シンジケート等の大口は数量・仕様に応じた個別見積り（割引率や単価表は公開しない）。 */
+export const BULK_QUOTE_NOTE =
+  "The prices shown are for standard small-lot orders. For syndicates, racing clubs and larger quantities, we offer custom quotes based on order volume, specifications and production requirements. Please contact us for a tailored proposal.";
+
+/** 大口注文の進め方（llms.txt 用）。サイト上の注文フォームや Stripe 決済を経由する必要はない。 */
+export const BULK_ORDER_POINTS = [
+  "The syndicate or club collects its members' requests and places one order, and pays, as the organisation.",
+  "Quantity, specifications and production conditions determine the price and the production terms; each order is quoted individually.",
+  "Larger orders do not need the standard order form or Stripe checkout. We handle them by direct conversation, with invoice payment and made-to-order production as options.",
+  `To start, send a club quote enquiry at ${SITE_URL}/en/order?package=syndicate or use the contact form at ${SITE_URL}/en/contact.`,
+] as const;
