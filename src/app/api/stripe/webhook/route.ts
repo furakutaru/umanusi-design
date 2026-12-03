@@ -1,6 +1,13 @@
 import { NextResponse } from "next/server";
 import { Stripe } from "stripe";
-import { AIRTABLE_TABLE_INQUIRIES, createAirtableRecord, nowInJST } from "@/lib/airtable";
+import {
+  AIRTABLE_TABLE_EN_ORDERS,
+  createAirtableRecord,
+  findAirtableRecord,
+  nowInJST,
+  updateAirtableRecord,
+} from "@/lib/airtable";
+import { PAID_OR_LATER_STATUSES, enOrderAirtable, optionIdsFromDetail, put } from "@/lib/enOrderRecord";
 import { sendConfirmationMail, sendNotificationMail } from "@/lib/mail";
 import { LEAD_TIME_WEEKS, getPackage } from "@/data/en/catalog";
 
@@ -63,32 +70,69 @@ export async function POST(req: Request) {
     : "(none)";
 
   const receivedAt = nowInJST();
+  const isTest = session.livemode === false;
+  const phone = session.customer_details?.phone ?? "";
 
-  // 既存の問い合わせテーブルに、入金済みの記録を 1 件足す（注文開始の記録とは別レコード）。
+  // 「海外注文」に 1 注文 1 レコード。Stripe Session ID で探して、あれば更新、なければ新規作成。
+  // 入金済み以降のレコードは巻き戻さず、メールも二重に送らない（同じイベントの再送）。
   let airtableOk = true;
+  let alreadyPaid = false;
   try {
-    await createAirtableRecord(AIRTABLE_TABLE_INQUIRIES, {
-      問い合わせ内容: `[EN] 入金済み ${packageName} / ${horseName}`,
-      受信日時: receivedAt,
-      メール: email,
-      希望内容詳細: [
-        "Stripe 決済完了",
-        `内容: ${items}`,
-        `金額: ${total}`,
-        `馬名: ${horseName}`,
-        `配送先: ${addressText}`,
-        `電話: ${session.customer_details?.phone ?? "(none)"}`,
-        `Session: ${session.id}`,
-      ].join("\n"),
-      ステータス: "新規",
-    });
+    const { baseId, token } = enOrderAirtable();
+    const safeId = session.id.replace(/[^A-Za-z0-9_]/g, "");
+    const existing = await findAirtableRecord(
+      AIRTABLE_TABLE_EN_ORDERS,
+      `{Stripe Session ID}="${safeId}"`,
+      baseId,
+      token
+    );
+    const currentStatus = typeof existing?.fields["ステータス"] === "string" ? existing.fields["ステータス"] : "";
+
+    if (existing && PAID_OR_LATER_STATUSES.includes(currentStatus)) {
+      alreadyPaid = true;
+    } else {
+      const fields: Record<string, unknown> = {
+        ステータス: "入金済み",
+        入金日時: receivedAt,
+        金額: (session.amount_total ?? 0) / 100,
+        通貨: (session.currency ?? "usd").toUpperCase(),
+      };
+      put(fields, "メール", email);
+      put(fields, "明細", items);
+      put(fields, "配送先 氏名", shipping?.name);
+      put(fields, "配送先 住所1", address?.line1);
+      put(fields, "配送先 住所2", address?.line2);
+      put(fields, "配送先 市", address?.city);
+      put(fields, "配送先 州", address?.state);
+      put(fields, "配送先 郵便番号", address?.postal_code);
+      put(fields, "配送先 国", address?.country);
+      put(fields, "電話", phone);
+
+      if (existing) {
+        await updateAirtableRecord(AIRTABLE_TABLE_EN_ORDERS, existing.id, fields, baseId, token);
+      } else {
+        // フォームを経由しない注文への保険
+        const optionDetail = session.metadata?.options ?? "";
+        put(fields, "注文名", `${packageName} / ${horseName}`);
+        put(fields, "Stripe Session ID", session.id);
+        put(fields, "馬名", horseName);
+        put(fields, "パッケージ", session.metadata?.packageId);
+        put(fields, "オプション", optionIdsFromDetail(optionDetail));
+        put(fields, "オプション詳細", optionDetail);
+        if (isTest) fields["テスト注文"] = true;
+        await createAirtableRecord(AIRTABLE_TABLE_EN_ORDERS, fields, baseId, token);
+      }
+    }
   } catch (err) {
     airtableOk = false;
     console.error(err);
   }
 
+  // 再送されたイベント。記録は済んでいるので、メールを送り直さない。
+  if (alreadyPaid) return NextResponse.json({ ok: true, ignored: "already_paid" });
+
   const notified = await sendNotificationMail(
-    `【UMANUSI Design / EN】入金済み：${packageName} / ${horseName}`,
+    `${isTest ? "【テスト】" : ""}【UMANUSI Design / EN】入金済み：${packageName} / ${horseName}`,
     [
       `受信日時: ${receivedAt}`,
       `内容: ${items}`,
