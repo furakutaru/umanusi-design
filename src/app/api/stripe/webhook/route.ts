@@ -46,8 +46,9 @@ export async function POST(req: Request) {
 
   const email = session.customer_details?.email ?? session.customer_email ?? "";
   const horseName = session.metadata?.horseName ?? "";
-  const pkg = getPackage(session.metadata?.packageId ?? "");
-  const packageName = pkg?.name ?? session.metadata?.packageId ?? "(unknown)";
+  // 複数パッケージの注文は metadata.packages（カンマ区切り）。古い Session は packageId だけ。
+  const packageIds = (session.metadata?.packages || session.metadata?.packageId || "").split(",").filter(Boolean);
+  const packageName = packageIds.map((id) => getPackage(id)?.name ?? id).join(" + ") || "(unknown)";
   const total = `${((session.amount_total ?? 0) / 100).toLocaleString("en-US", { minimumFractionDigits: 2 })} ${(session.currency ?? "usd").toUpperCase()}`;
 
   // 明細（パッケージ＋オプション）。取れなければ metadata で代用する。

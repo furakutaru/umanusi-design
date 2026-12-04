@@ -1,4 +1,4 @@
-import type { OptionId, Package } from "@/data/en/catalog";
+import { PACKAGES, getPackage, type OptionId, type Package } from "@/data/en/catalog";
 
 export const MAX_EXTRA_STANDS = 20;
 
@@ -37,4 +37,54 @@ export function parseOptions(pkg: Package, raw: unknown): ParsedOptions {
     return { ok: false, error: "conflicting_options" };
   }
   return { ok: true, picked };
+}
+
+/** 注文全体で 1 回だけ付けられるオプション（パッケージごとではなく、注文ごとの扱い）。 */
+export const ORDER_LEVEL_OPTIONS: OptionId[] = ["express"];
+
+/** 注文の 1 行 = 選んだパッケージ 1 つ + そのオプション。 */
+export interface OrderLine {
+  pkg: Package;
+  picked: Map<OptionId, number>;
+}
+
+export type ParsedOrder =
+  | { ok: true; lines: OrderLine[] }
+  | {
+      ok: false;
+      error: "no_items" | "unknown_package" | "duplicate_package" | "invalid_option" | "invalid_quantity" | "conflicting_options";
+    };
+
+// リクエストの items（[{ packageId, options }]）を検証する。パッケージは 1 つ以上、重複なし。
+// オプションはパッケージ単位で parseOptions を通し、注文全体で 1 回だけのオプションは合計 1 回までにする。
+export function parseOrderItems(raw: unknown): ParsedOrder {
+  const list = Array.isArray(raw) ? raw : [];
+  if (list.length === 0) return { ok: false, error: "no_items" };
+  if (list.length > PACKAGES.length) return { ok: false, error: "duplicate_package" };
+
+  const lines: OrderLine[] = [];
+  for (const item of list) {
+    const packageId = (item as { packageId?: unknown })?.packageId;
+    const pkg = typeof packageId === "string" ? getPackage(packageId) : undefined;
+    if (!pkg) return { ok: false, error: "unknown_package" };
+    if (lines.some((line) => line.pkg.id === pkg.id)) return { ok: false, error: "duplicate_package" };
+    const parsed = parseOptions(pkg, (item as { options?: unknown }).options);
+    if (!parsed.ok) return parsed;
+    lines.push({ pkg, picked: parsed.picked });
+  }
+
+  for (const id of ORDER_LEVEL_OPTIONS) {
+    if (lines.filter((line) => line.picked.has(id)).length > 1) return { ok: false, error: "conflicting_options" };
+  }
+  return { ok: true, lines };
+}
+
+/**
+ * 選んだオプションの記録用の文字列（metadata・Airtable「オプション詳細」）。
+ * パッケージが 1 つなら "extra-standx2,diorama"、複数なら "trading-card:cards-200;tapestry:express"。
+ */
+export function formatOptionDetail(lines: OrderLine[]): string {
+  const entries = (picked: Map<OptionId, number>) => [...picked].map(([id, q]) => (q > 1 ? `${id}x${q}` : id)).join(",");
+  if (lines.length === 1) return entries(lines[0].picked);
+  return lines.map((line) => `${line.pkg.id}:${entries(line.picked)}`).join(";");
 }
