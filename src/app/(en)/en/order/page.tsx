@@ -13,27 +13,31 @@ import {
   getPackage,
   orderChoiceName,
   type OptionId,
+  type Package,
 } from "@/data/en/catalog";
-import { EXCLUSIVE_GROUPS, MAX_EXTRA_STANDS } from "@/lib/enOrderOptions";
+import { EXCLUSIVE_GROUPS, MAX_EXTRA_STANDS, ORDER_LEVEL_OPTIONS } from "@/lib/enOrderOptions";
 import { ORDER_PAGE } from "@/data/en/copy";
 
 const INPUT_CLASS =
   "rounded-lg border border-gray-300 px-4 py-3 text-sm focus:border-red-600 focus:outline-none";
 
 export default function EnOrderPage() {
-  const [packageId, setPackageId] = useState("");
+  const [selectedIds, setSelectedIds] = useState<string[]>([]); // 選んだパッケージ（複数可）
+  const [enquiryId, setEnquiryId] = useState(""); // 見積り系（パッケージとは同時に選べない）
+  const [pickedByPackage, setPickedByPackage] = useState<Record<string, Partial<Record<OptionId, number>>>>({});
   const [horseName, setHorseName] = useState("");
   const [email, setEmail] = useState("");
   const [website, setWebsite] = useState(""); // honeypot
   const [agree, setAgree] = useState(false);
-  const [picked, setPicked] = useState<Partial<Record<OptionId, number>>>({});
   const [formError, setFormError] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "redirecting" | "done" | "error">("idle");
 
   // 静的ページのまま ?package= を読むため、useSearchParams ではなく location を使う
   useEffect(() => {
     const requested = new URLSearchParams(window.location.search).get("package");
-    if (requested && orderChoiceName(requested)) setPackageId(requested);
+    if (!requested) return;
+    if (getPackage(requested)) setSelectedIds([requested]);
+    else if (orderChoiceName(requested)) setEnquiryId(requested);
   }, []);
 
   const startedRef = useRef(false);
@@ -43,36 +47,74 @@ export default function EnOrderPage() {
     sendEvent("contact_form_start", { form: "en_order" });
   };
 
-  const selectedPackage = getPackage(packageId);
-  const isPackage = !!selectedPackage;
-  // 価格が決まっているオプションだけ選べる。30 cm は個別見積り。
-  const selectableOptions = (selectedPackage?.optionIds ?? []).map((id) => OPTIONS[id]).filter((o) => o.priceUsd !== null);
-  const hasQuotedOption = (selectedPackage?.optionIds ?? []).some((id) => OPTIONS[id].priceUsd === null);
-  const optionList = Object.entries(picked).map(([id, quantity]) => ({ id, quantity }));
-  const total =
-    (selectedPackage?.priceUsd ?? 0) +
-    optionList.reduce((sum, o) => sum + (OPTIONS[o.id as OptionId].priceUsd ?? 0) * o.quantity, 0);
+  // 画面の並びはカタログ順（先頭がメインのパッケージ。Airtable の「パッケージ」にはこれが入る）
+  const selectedPackages = PACKAGES.filter((pkg) => selectedIds.includes(pkg.id));
+  const isPackage = selectedPackages.length > 0;
+  const orderItems = selectedPackages.map((pkg) => ({
+    packageId: pkg.id,
+    options: Object.entries(pickedByPackage[pkg.id] ?? {}).map(([id, quantity]) => ({ id, quantity })),
+  }));
+  const hasOptions = orderItems.some((item) => item.options.length > 0);
+  const total = orderItems.reduce(
+    (sum, item) =>
+      sum +
+      (getPackage(item.packageId)?.priceUsd ?? 0) +
+      item.options.reduce((acc, o) => acc + (OPTIONS[o.id as OptionId].priceUsd ?? 0) * o.quantity, 0),
+    0
+  );
+  const showExpressNote = selectedPackages.length > 1 && selectedPackages.some((pkg) => pkg.optionIds.includes("express"));
 
-  const changePackage = (id: string) => {
-    setPackageId(id);
-    setPicked({}); // パッケージごとに選べるオプションが違う
+  const togglePackage = (id: string, checked: boolean) => {
+    setEnquiryId(""); // 見積りとは同時に選べない
+    setSelectedIds((prev) => (checked ? [...prev, id] : prev.filter((x) => x !== id)));
+    if (!checked) {
+      setPickedByPackage((prev) => {
+        const next = { ...prev };
+        delete next[id];
+        return next;
+      });
+    }
   };
 
-  const toggleOption = (id: OptionId, checked: boolean) => {
-    setPicked((prev) => {
+  const changeEnquiry = (id: string) => {
+    setEnquiryId(id);
+    if (id) {
+      setSelectedIds([]);
+      setPickedByPackage({});
+    }
+  };
+
+  const toggleOption = (packageId: string, id: OptionId, checked: boolean) => {
+    setPickedByPackage((prev) => {
       const next = { ...prev };
+      const mine = { ...(next[packageId] ?? {}) };
       if (!checked) {
-        delete next[id];
+        delete mine[id];
+        next[packageId] = mine;
         return next;
       }
       // 同時に選べない組み合わせは、後から選んだほうに入れ替える
       for (const group of EXCLUSIVE_GROUPS) {
-        if (group.includes(id)) for (const other of group) delete next[other];
+        if (group.includes(id)) for (const other of group) delete mine[other];
       }
-      next[id] = 1;
+      mine[id] = 1;
+      next[packageId] = mine;
+      // 注文全体で 1 回だけのオプション（Express shipping）は、ほかのパッケージ側を外す
+      if (ORDER_LEVEL_OPTIONS.includes(id)) {
+        for (const other of Object.keys(next)) {
+          if (other !== packageId && next[other]?.[id] !== undefined) {
+            const rest = { ...next[other] };
+            delete rest[id];
+            next[other] = rest;
+          }
+        }
+      }
       return next;
     });
   };
+
+  const setExtraStands = (packageId: string, n: number) =>
+    setPickedByPackage((prev) => ({ ...prev, [packageId]: { ...(prev[packageId] ?? {}), "extra-stand": n } }));
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -80,7 +122,7 @@ export default function EnOrderPage() {
 
     // ブラウザ標準の入力チェックは端末の言語で出るため、ここで英語のメッセージを出す
     const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!packageId) return setFormError(ORDER_PAGE.errorPackage);
+    if (!isPackage && !enquiryId) return setFormError(ORDER_PAGE.errorPackage);
     if (!horseName.trim()) return setFormError(ORDER_PAGE.errorHorse);
     if (!EMAIL_PATTERN.test(email.trim())) return setFormError(ORDER_PAGE.errorEmail);
     if (!agree) return setFormError(ORDER_PAGE.errorAgree);
@@ -91,11 +133,23 @@ export default function EnOrderPage() {
       const res = await fetch("/api/contact/en-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ packageId, horseName, email, website, agree, options: optionList, utm: getStoredUtm() }),
+        body: JSON.stringify({
+          // 複数パッケージは items。packageId は先頭（メイン）のパッケージ、または見積り系の ID
+          packageId: isPackage ? selectedPackages[0].id : enquiryId,
+          ...(isPackage ? { items: orderItems } : {}),
+          horseName,
+          email,
+          website,
+          agree,
+          utm: getStoredUtm(),
+        }),
       });
       if (!res.ok) throw new Error("submit_failed");
 
-      sendEvent("contact_form_submit", { form: "en_order", package: packageId });
+      sendEvent("contact_form_submit", {
+        form: "en_order",
+        package: isPackage ? selectedPackages.map((pkg) => pkg.id).join(",") : enquiryId,
+      });
 
       // パッケージ注文は、サーバーが作った Stripe Checkout へ。見積り系、または Checkout を作れなかったときは、メール対応の完了画面。
       const data = (await res.json().catch(() => null)) as { url?: string } | null;
@@ -134,80 +188,45 @@ export default function EnOrderPage() {
         <p className="mt-3 text-sm leading-6 text-gray-600">{ORDER_PAGE.lead}</p>
 
         <form noValidate onSubmit={handleSubmit} onFocus={handleFormStart} className="mt-8 flex flex-col gap-6">
-          <label className="flex flex-col gap-1.5">
-            <span className="text-sm font-semibold text-gray-800">
+          <fieldset className="flex flex-col gap-3">
+            <legend className="text-sm font-semibold text-gray-800">
               {ORDER_PAGE.packageLabel} <span className="text-red-600">{ORDER_PAGE.required}</span>
-            </span>
+            </legend>
+            <p className="text-xs leading-5 text-gray-500">{ORDER_PAGE.packageHint}</p>
+            {PACKAGES.map((pkg) => (
+              <PackageCard
+                key={pkg.id}
+                pkg={pkg}
+                checked={selectedIds.includes(pkg.id)}
+                picked={pickedByPackage[pkg.id] ?? {}}
+                onToggle={(checked) => togglePackage(pkg.id, checked)}
+                onToggleOption={(id, checked) => toggleOption(pkg.id, id, checked)}
+                onExtraStands={(n) => setExtraStands(pkg.id, n)}
+              />
+            ))}
+            {showExpressNote && <p className="text-xs leading-5 text-gray-500">{ORDER_PAGE.expressNote}</p>}
+          </fieldset>
+
+          <label className="flex flex-col gap-1.5">
+            <span className="text-sm font-semibold text-gray-800">{ORDER_PAGE.enquiryLabel}</span>
             <select
-              required
-              value={packageId}
-              onChange={(event) => changePackage(event.target.value)}
+              value={enquiryId}
+              onChange={(event) => changeEnquiry(event.target.value)}
               className={`${INPUT_CLASS} bg-white`}
             >
-              <option value="">{ORDER_PAGE.packagePlaceholder}</option>
-              {PACKAGES.map((pkg) => (
-                <option key={pkg.id} value={pkg.id}>
-                  {`${pkg.name} — ${formatPackagePrice(pkg)}`}
-                </option>
-              ))}
+              <option value="">{ORDER_PAGE.enquiryPlaceholder}</option>
               {ENQUIRY_TYPES.map((type) => (
                 <option key={type.id} value={type.id}>
                   {type.name}
                 </option>
               ))}
             </select>
+            {enquiryId && <span className="text-xs leading-5 text-gray-500">{ORDER_PAGE.enquiryNote}</span>}
           </label>
 
-          {selectableOptions.length > 0 && (
-            <fieldset className="flex flex-col gap-3">
-              <legend className="text-sm font-semibold text-gray-800">{ORDER_PAGE.optionsLabel}</legend>
-              {selectableOptions.map((option) => {
-                const quantity = picked[option.id];
-                return (
-                  <div key={option.id} className="rounded-lg border border-gray-300 bg-white p-3">
-                    <label className="flex items-start gap-2 text-sm text-gray-800">
-                      <input
-                        type="checkbox"
-                        checked={quantity !== undefined}
-                        onChange={(event) => toggleOption(option.id, event.target.checked)}
-                        className="mt-0.5 h-4 w-4"
-                      />
-                      <span className="flex-1">
-                        <span className="font-semibold">{option.name}</span>{" "}
-                        <span className="text-gray-600">
-                          +{formatUsd(option.priceUsd ?? 0)}
-                          {option.unit === "order" ? "" : ` ${OPTION_UNIT_LABEL[option.unit]}`}
-                        </span>
-                        <span className="mt-0.5 block text-xs text-gray-500">{option.detail}</span>
-                      </span>
-                    </label>
-                    {option.id === "extra-stand" && quantity !== undefined && (
-                      <label className="ml-6 mt-2 flex items-center gap-2 text-sm text-gray-700">
-                        {ORDER_PAGE.quantityLabel}
-                        <input
-                          type="number"
-                          min={1}
-                          max={MAX_EXTRA_STANDS}
-                          value={quantity}
-                          onChange={(event) => {
-                            const n = Math.min(MAX_EXTRA_STANDS, Math.max(1, Math.floor(Number(event.target.value) || 1)));
-                            setPicked((prev) => ({ ...prev, "extra-stand": n }));
-                          }}
-                          className="w-20 rounded-lg border border-gray-300 px-3 py-1.5 text-sm"
-                        />
-                        <span className="text-xs text-gray-500">{`${ORDER_PAGE.standTotal(quantity)}`}</span>
-                      </label>
-                    )}
-                  </div>
-                );
-              })}
-              {hasQuotedOption && <p className="text-xs leading-5 text-gray-500">{ORDER_PAGE.quotedOptionNote}</p>}
-            </fieldset>
-          )}
-
-          {selectedPackage && (
+          {isPackage && (
             <p className="flex items-baseline justify-between border-t border-gray-200 pt-4 text-sm text-gray-700">
-              <span>{selectedPackage.priceFrom && optionList.length === 0 ? ORDER_PAGE.totalFromLabel : ORDER_PAGE.totalLabel}</span>
+              <span>{selectedPackages.some((pkg) => pkg.priceFrom) && !hasOptions ? ORDER_PAGE.totalFromLabel : ORDER_PAGE.totalLabel}</span>
               <span className="text-xl font-bold text-gray-900">{formatUsd(total)}</span>
             </p>
           )}
@@ -297,5 +316,89 @@ export default function EnOrderPage() {
         </form>
       </div>
     </main>
+  );
+}
+
+// パッケージ 1 つ分のチェックボックス。チェックすると、そのパッケージのオプションが下に出る。
+function PackageCard({
+  pkg,
+  checked,
+  picked,
+  onToggle,
+  onToggleOption,
+  onExtraStands,
+}: {
+  pkg: Package;
+  checked: boolean;
+  picked: Partial<Record<OptionId, number>>;
+  onToggle: (checked: boolean) => void;
+  onToggleOption: (id: OptionId, checked: boolean) => void;
+  onExtraStands: (n: number) => void;
+}) {
+  // 価格が決まっているオプションだけ選べる。30 cm は個別見積り。
+  const selectableOptions = pkg.optionIds.map((id) => OPTIONS[id]).filter((o) => o.priceUsd !== null);
+  const hasQuotedOption = pkg.optionIds.some((id) => OPTIONS[id].priceUsd === null);
+
+  return (
+    <div className={`rounded-lg border bg-white p-3 ${checked ? "border-red-600" : "border-gray-300"}`}>
+      <label className="flex items-start gap-2 text-sm text-gray-800">
+        <input
+          type="checkbox"
+          checked={checked}
+          onChange={(event) => onToggle(event.target.checked)}
+          className="mt-0.5 h-4 w-4"
+        />
+        <span className="flex-1">
+          <span className="font-semibold">{pkg.name}</span> <span className="text-gray-600">— {formatPackagePrice(pkg)}</span>
+          <span className="mt-0.5 block text-xs text-gray-500">{pkg.oneLine}</span>
+        </span>
+      </label>
+
+      {checked && selectableOptions.length > 0 && (
+        <fieldset className="ml-6 mt-3 flex flex-col gap-3 border-t border-gray-200 pt-3">
+          <legend className="text-xs font-semibold text-gray-700">{ORDER_PAGE.optionsLabel}</legend>
+          {selectableOptions.map((option) => {
+            const quantity = picked[option.id];
+            return (
+              <div key={option.id} className="rounded-lg border border-gray-200 bg-gray-50 p-3">
+                <label className="flex items-start gap-2 text-sm text-gray-800">
+                  <input
+                    type="checkbox"
+                    checked={quantity !== undefined}
+                    onChange={(event) => onToggleOption(option.id, event.target.checked)}
+                    className="mt-0.5 h-4 w-4"
+                  />
+                  <span className="flex-1">
+                    <span className="font-semibold">{option.name}</span>{" "}
+                    <span className="text-gray-600">
+                      +{formatUsd(option.priceUsd ?? 0)}
+                      {option.unit === "order" ? "" : ` ${OPTION_UNIT_LABEL[option.unit]}`}
+                    </span>
+                    <span className="mt-0.5 block text-xs text-gray-500">{option.detail}</span>
+                  </span>
+                </label>
+                {option.id === "extra-stand" && quantity !== undefined && (
+                  <label className="ml-6 mt-2 flex items-center gap-2 text-sm text-gray-700">
+                    {ORDER_PAGE.quantityLabel}
+                    <input
+                      type="number"
+                      min={1}
+                      max={MAX_EXTRA_STANDS}
+                      value={quantity}
+                      onChange={(event) =>
+                        onExtraStands(Math.min(MAX_EXTRA_STANDS, Math.max(1, Math.floor(Number(event.target.value) || 1))))
+                      }
+                      className="w-20 rounded-lg border border-gray-300 px-3 py-1.5 text-sm"
+                    />
+                    <span className="text-xs text-gray-500">{`${ORDER_PAGE.standTotal(quantity)}`}</span>
+                  </label>
+                )}
+              </div>
+            );
+          })}
+          {hasQuotedOption && <p className="text-xs leading-5 text-gray-500">{ORDER_PAGE.quotedOptionNote}</p>}
+        </fieldset>
+      )}
+    </div>
   );
 }

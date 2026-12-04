@@ -12,12 +12,13 @@ export function put(fields: Record<string, unknown>, key: string, value: unknown
   fields[key] = value;
 }
 
-/** "extra-standx2,diorama" → ["extra-stand", "diorama"]（数量は含めない）。 */
+/** "extra-standx2,diorama" / "trading-card:cards-200;tapestry:express" → オプション ID の一覧（数量・パッケージ接頭辞は含めない、重複なし）。 */
 export function optionIdsFromDetail(detail: string): string[] {
-  return detail
-    .split(",")
-    .map((s) => s.trim().replace(/x\d+$/, ""))
+  const ids = detail
+    .split(/[;,]/)
+    .map((s) => s.trim().replace(/^[^:]*:/, "").replace(/x\d+$/, ""))
     .filter(Boolean);
+  return [...new Set(ids)];
 }
 
 /** 入金済み以降のステータス。ここから「入金済み」に巻き戻さない。 */

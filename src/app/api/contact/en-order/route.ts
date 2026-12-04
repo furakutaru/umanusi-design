@@ -2,14 +2,13 @@ import { NextResponse } from "next/server";
 import { AIRTABLE_TABLE_EN_ORDERS, createAirtableRecord, nowInJST } from "@/lib/airtable";
 import { createCheckoutSession } from "@/lib/enCheckout";
 import { enOrderAirtable, optionIdsFromDetail, put } from "@/lib/enOrderRecord";
-import { parseOptions } from "@/lib/enOrderOptions";
+import { formatOptionDetail, parseOrderItems, type OrderLine } from "@/lib/enOrderOptions";
 import { sendConfirmationMail, sendNotificationMail } from "@/lib/mail";
 import {
   PAYMENT_CHECKOUT_PHRASE,
   PAYMENT_METHODS_PHRASE,
   PAYMENT_PROVIDER,
   OPTIONS,
-  type OptionId,
   formatPackagePrice,
   formatUsd,
   getPackage,
@@ -21,12 +20,14 @@ const MAX_HORSE_NAME = 120;
 const MAX_EMAIL = 200;
 const MAX_UTM = 300;
 
-// 英語セクションの注文開始フォーム。パッケージ・馬名・メールのみ受け取る（住所は集めない）。
+// 英語セクションの注文開始フォーム。パッケージ（複数可）・馬名・メールのみ受け取る（住所は集めない）。
+// 複数パッケージは items: [{ packageId, options }]。従来の packageId + options（1 パッケージ、または見積り系の ID）も受ける。
 // パッケージ注文は、先に Stripe Checkout の Session を作って Session ID を得てから、
 // Airtable「海外注文」に「注文開始」で記録し、決済ページの URL を返す。
 export async function POST(req: Request) {
   let body: {
     packageId?: unknown;
+    items?: unknown;
     horseName?: unknown;
     email?: unknown;
     website?: unknown;
@@ -46,7 +47,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  const packageId = typeof body.packageId === "string" ? body.packageId : "";
+  const hasItems = Array.isArray(body.items) && body.items.length > 0;
+  const firstItemId = hasItems ? (body.items as { packageId?: unknown }[])[0]?.packageId : undefined;
+  const packageId = typeof firstItemId === "string" ? firstItemId : typeof body.packageId === "string" ? body.packageId : "";
   const horseName = typeof body.horseName === "string" ? body.horseName.trim() : "";
   const email = typeof body.email === "string" ? body.email.trim() : "";
   const utm = typeof body.utm === "string" ? body.utm.slice(0, MAX_UTM) : "";
@@ -55,8 +58,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "missing_required_fields" }, { status: 400 });
   }
 
-  const choiceName = orderChoiceName(packageId);
-  if (!choiceName) {
+  if (!orderChoiceName(packageId)) {
     return NextResponse.json({ ok: false, error: "unknown_package" }, { status: 400 });
   }
 
@@ -64,25 +66,33 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "invalid_fields" }, { status: 400 });
   }
 
-  const pkg = getPackage(packageId);
+  // 選んだパッケージとオプション（パッケージ注文のみ）。決済 API と同じ検証を通す。見積り系は lines が空。
+  let lines: OrderLine[] = [];
+  if (hasItems || getPackage(packageId)) {
+    const parsed = parseOrderItems(hasItems ? body.items : [{ packageId, options: body.options }]);
+    if (!parsed.ok) return NextResponse.json({ ok: false, error: parsed.error }, { status: 400 });
+    lines = parsed.lines;
+  }
+  const pkg = lines[0]?.pkg; // 先頭（メイン）のパッケージ。見積り系は undefined
+  const multi = lines.length > 1;
 
-  // 選んだオプション（パッケージ注文のみ）。決済 API と同じ検証を通す。
+  const choiceName = lines.length ? lines.map((line) => line.pkg.name).join(" + ") : (orderChoiceName(packageId) ?? "");
   const optionLines: string[] = [];
   let optionsTotal = 0;
-  let pickedOptions = new Map<OptionId, number>();
-  if (pkg) {
-    const parsed = parseOptions(pkg, body.options);
-    if (!parsed.ok) return NextResponse.json({ ok: false, error: parsed.error }, { status: 400 });
-    pickedOptions = parsed.picked;
-    for (const [id, quantity] of parsed.picked) {
+  for (const line of lines) {
+    const names: string[] = [];
+    for (const [id, quantity] of line.picked) {
       const option = OPTIONS[id];
       optionsTotal += (option.priceUsd ?? 0) * quantity;
-      optionLines.push(quantity > 1 ? `${option.name} x${quantity}` : option.name);
+      names.push(quantity > 1 ? `${option.name} x${quantity}` : option.name);
     }
+    if (names.length) optionLines.push(multi ? `${line.pkg.name}: ${names.join(", ")}` : names.join(", "));
   }
-  const choiceLabel = pkg ? `${choiceName} (${formatPackagePrice(pkg)} USD)` : choiceName;
+  const choiceLabel = lines.length
+    ? lines.map((line) => `${line.pkg.name} (${formatPackagePrice(line.pkg)} USD)`).join(" + ")
+    : choiceName;
   const optionsLabel = optionLines.length
-    ? `${optionLines.join(", ")} (+${formatUsd(optionsTotal)} USD)`
+    ? `${optionLines.join(multi ? "; " : ", ")} (+${formatUsd(optionsTotal)} USD)`
     : "";
   const receivedAt = nowInJST();
 
@@ -92,8 +102,7 @@ export async function POST(req: Request) {
   let checkoutError = "";
   if (pkg) {
     const result = await createCheckoutSession({
-      pkg,
-      picked: pickedOptions,
+      lines,
       email,
       horseName,
       origin: new URL(req.url).origin,
@@ -108,7 +117,7 @@ export async function POST(req: Request) {
 
   // 本番以外（プレビュー・ローカル）と、テストの Session は、テスト注文扱いにする
   const isTest = process.env.VERCEL_ENV !== "production" || sessionId.startsWith("cs_test_");
-  const optionDetail = [...pickedOptions].map(([id, q]) => (q > 1 ? `${id}x${q}` : id)).join(",");
+  const optionDetail = formatOptionDetail(lines);
 
   // 「海外注文」に 1 注文 1 レコードで書く。選択肢は仕様書の表記と完全一致（packageId / optionId そのまま）。
   const fields: Record<string, unknown> = {
@@ -117,7 +126,7 @@ export async function POST(req: Request) {
     注文開始日時: receivedAt,
     馬名: horseName,
     メール: email,
-    パッケージ: packageId,
+    パッケージ: packageId, // 複数のときは先頭（メイン）。全部は注文名と、入金後の「明細」に入る
   };
   put(fields, "Stripe Session ID", sessionId);
   put(fields, "オプション", optionIdsFromDetail(optionDetail));
@@ -138,7 +147,7 @@ export async function POST(req: Request) {
     `${isTest ? "【テスト】" : ""}【UMANUSI Design / EN】注文開始：${choiceName} / ${horseName}`,
     [
       `受信日時: ${receivedAt}`,
-      `パッケージ: ${choiceLabel}`,
+      `${multi ? "パッケージ（複数）" : "パッケージ"}: ${choiceLabel}`,
       optionsLabel ? `オプション: ${optionsLabel}` : null,
       `馬名: ${horseName}`,
       `メール: ${email}`,
@@ -169,7 +178,7 @@ export async function POST(req: Request) {
       "",
       "Thank you for starting an order with UMANUSI Design. We received the following:",
       "",
-      `Package: ${choiceLabel}`,
+      `${multi ? "Packages" : "Package"}: ${choiceLabel}`,
       optionsLabel ? `Options: ${optionsLabel}` : null,
       `Horse: ${horseName}`,
       "",
