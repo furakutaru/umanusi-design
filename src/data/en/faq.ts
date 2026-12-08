@@ -34,9 +34,9 @@ export const HOME_FAQ: EnFaq[] = [
       "You confirm you have the right to use the photos you send. We never use your horse's images for samples unless you opt in.",
   },
   {
-    question: "Can I return a personalised item?",
+    question: "Can I cancel or return an order?",
     answer:
-      "Personalised items are made for you and cannot be returned. If an item arrives defective, we remake it.",
+      "Orders may be cancelled until design work begins. Once design work has started, an order cannot be cancelled, as every piece is made to order. Personalised items cannot be returned; if an item arrives defective, we remake it.",
   },
   {
     question: "Can I reorder?",

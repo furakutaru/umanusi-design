@@ -106,7 +106,7 @@ export const EN_ITEMS: Record<ItemSlug, EnItemContent> = {
       "Yes. Send us your photograph and UMANUSI Design cuts your horse out of it and finishes it as an acrylic stand on a saddlecloth-style base. The Acrylic Stand Set is five stands of one design, designed by a racehorse owner and made in Japan.",
     body: [
       "An acrylic stand — an akusta — is how fans in Japan keep the athletes they follow on a desk or a shelf. We make it of your own horse, from your own photograph.",
-      "The diorama type adds a saddlecloth-number base and keeps the record with the picture: the date, the racecourse and the time.",
+      "The diorama type is a layered scene built from your photograph: the main figure, plus optional plates such as the results board and a record plate with the horse's name, pedigree, date and race. Everything is cut within one sheet, so fewer elements mean a larger main figure.",
     ],
     sample: {
       heading: "What goes on the base",
@@ -127,7 +127,7 @@ export const EN_ITEMS: Record<ItemSlug, EnItemContent> = {
     need: [
       "A photograph of your horse that you have the right to use — a winner's circle or finish photo works well",
       "Your horse's name",
-      "For the diorama type: the date, the racecourse and the time",
+      "For the diorama type: which plates you would like (results board, record plate), and for the record plate the horse's name, pedigree, date and race",
     ],
     faq: [
       {
@@ -137,7 +137,7 @@ export const EN_ITEMS: Record<ItemSlug, EnItemContent> = {
       {
         question: "What is the diorama type?",
         answer:
-          `A stand with a saddlecloth-number base that shows the record of the day: the date, the racecourse and the time. It is ${formatOptionPrice(OPTIONS.diorama)} for the set, with all five stands made as the diorama type.`,
+          `A layered scene built from your photograph: the main figure, plus optional plates such as the results board and a record plate with the horse's name, pedigree, date and race. Everything is cut within one sheet, so fewer elements mean a larger main figure. It is ${formatOptionPrice(OPTIONS.diorama)} for the set, with all five stands made as the diorama type.`,
       },
       {
         question: "What size are the stands?",

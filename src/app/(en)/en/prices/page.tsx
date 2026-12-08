@@ -67,7 +67,7 @@ export default function EnPricesPage() {
             ))}
           </ul>
           <p className="mt-6 text-base leading-7 text-gray-700">
-            {LEAD_TIME_SENTENCE} Personalised items cannot be returned; a defective item is remade. See the{" "}
+            {LEAD_TIME_SENTENCE} Orders may be cancelled until design work begins. Personalised items cannot be returned; a defective item is remade. See the{" "}
             <Link href="/en/terms" className="font-bold text-red-600 underline underline-offset-4">
               terms of sale
             </Link>

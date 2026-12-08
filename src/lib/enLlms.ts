@@ -77,6 +77,7 @@ export function buildEnLlmsSection(): string {
     "### Terms in brief",
     "",
     `- Sales region: ${REGION_SENTENCE} only.`,
+    "- Orders may be cancelled until design work begins. Once design work has started, an order cannot be cancelled, as every piece is made to order.",
     "- Personalised items cannot be returned. Defective items are remade.",
     "- The customer confirms the right to use the photographs sent. Items are made of the customer's own horse only.",
     "- Finished items are used as samples only if the customer opts in.",
