@@ -41,7 +41,7 @@ export const HOME = {
     "Yes. Send us your photographs and your horse's racing record, and we design a holographic trading card around them — palmares, pedigree and the day it happened. This one was made for Age Runner.",
   standHeading: "Can a win photo become something I keep on my desk?",
   standBody:
-    "Yes. We cut your horse out of your own photograph and finish it as an acrylic stand. The diorama type adds a saddlecloth-number base with the date, the racecourse and the time. This one was made for Fermat Point.",
+    "Yes. We cut your horse out of your own photograph and finish it as an acrylic stand. The diorama type builds a layered scene from your photograph, with optional plates such as the results board and a record plate. This one was made for Fermat Point.",
   tapestryHeading: "What is a Japanese-style tapestry?",
   tapestryBody:
     "A fabric wall hanging on a rod — the format Japanese fans use for the athletes and characters they follow. We design your winning photograph as one, with the name set large in katakana. No frame needed: hang it as it arrives.",

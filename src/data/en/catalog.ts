@@ -136,7 +136,7 @@ export const OPTIONS: Record<OptionId, PackageOption> = {
     id: "diorama",
     name: "Diorama type",
     detail:
-      "A saddlecloth-number base that carries the date, the racecourse and the time, on all five stands. Priced per set, not per stand.",
+      "A layered scene built from your photograph: the main figure, plus optional plates such as the results board and a record plate with the horse's name, pedigree, date and race. Everything is cut within one sheet, so fewer elements mean a larger main figure. Priced per set, not per stand.",
     priceUsd: 30,
     unit: "set",
   },

@@ -200,6 +200,22 @@ export default async function EnItemPage({ params }: PageProps) {
             </p>
           ))}
 
+          {slug === "acrylic-stand" && (
+            <figure className="mt-8">
+              <Image
+                src="/en/diorama-type.webp"
+                alt="A diorama type acrylic stand: the owner, handler, jockey and horse cut out of one photograph, standing in front of a results board plate, with a record plate in front reading the horse's name, pedigree, date and race"
+                width={1307}
+                height={980}
+                sizes="(max-width: 900px) 100vw, 900px"
+                className="h-auto w-full rounded-lg bg-white"
+              />
+              <figcaption className="mt-3 text-sm leading-6 text-gray-600">
+                Diorama type: the main figure, a results board plate and a record plate with the horse&apos;s name, pedigree, date and race.
+              </figcaption>
+            </figure>
+          )}
+
           {slug === "trading-card" && (
             <p className="mt-4">
               <a
