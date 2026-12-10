@@ -9,7 +9,9 @@ The following values are placeholders and must be updated before going live.
 No code placeholders remain. `success_url` is `${DOMAIN}/en/order/success?session_id={CHECKOUT_SESSION_ID}` and `cancel_url` is `${DOMAIN}/en/order/cancel` (pages: `src/app/(en)/en/order/{success,cancel}`; unused Japanese equivalents at `src/app/(ja)/order/{success,cancel}`). The success page is static text and does not verify the payment; check payments in the Dashboard or via a webhook.
 
 Price IDs (14) are filled in [src/data/en/stripePrices.ts](src/data/en/stripePrices.ts) with the test-mode IDs. Swap them for live IDs before going live. If an ID is ever `price_...` again, `/api/checkout` returns `503 not_configured`.
-`large-stand-30` (30 cm) has no Price on purpose: it is quote-only, and the endpoint returns `400 quote_required` for it. Logo Design is "from $199"; extra work is quoted separately.
+`large-stand-30` (30 cm) has no Price on purpose: it is quote-only, and the endpoint returns `400 quote_required` for it. Logo Design is "from $399"; extra work is quoted separately.
+
+**2026-12 price revision (done):** catalog.ts holds the new prices (stand set $349, card pack $299, tapestry $299, OTAKU SET $499, logo from $399, extra stand $24). TEST and LIVE Price IDs for these six items point to new Prices. Archive the old Prices in the Dashboard.
 
 ## Configured Parameters
 
