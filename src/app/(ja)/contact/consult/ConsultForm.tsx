@@ -147,6 +147,9 @@ export const ConsultForm = ({ itemNames }: ConsultFormProps) => {
             <span className="text-sm font-semibold text-gray-800">
               お問い合わせ内容 <span className="text-red-600">必須</span>
             </span>
+            {!itemId && (
+              <span className="text-xs text-gray-600">「○○号で何か作りたい」だけでも大丈夫です。</span>
+            )}
             <textarea
               required
               rows={6}

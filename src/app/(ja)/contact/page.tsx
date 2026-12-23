@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { jaMetadata } from "@/lib/jaMetadata";
 import Link from "next/link";
-import { CONSULT_FORM_PATH, MCARD_FORM_PATH, ORDER_FORM_PATH, PAYMENT_REASSURANCE } from "@/data/contact";
+import { CONSULT_FORM_PATH, MCARD_FORM_PATH, ORDER_FORM_PATH } from "@/data/contact";
 import { ContactChannelCards } from "@/components/ContactChannelCards";
 
 export const metadata: Metadata = jaMetadata({
@@ -10,6 +10,12 @@ export const metadata: Metadata = jaMetadata({
     "UMANUSI Designへのご相談・ご依頼はこちらから。まだ仕様が決まっていない段階でもお気軽にどうぞ。",
   path: "/contact",
 });
+
+const STEPS = [
+  { title: "ひとこと相談", note: "未定のままでOK" },
+  { title: "お見積り", note: "内容と金額を確認" },
+  { title: "制作・お届け", note: "お支払いは到着後" },
+];
 
 function Card({
   href,
@@ -45,12 +51,19 @@ export default function ContactHubPage() {
             ご相談・お問い合わせ
           </h1>
           <p className="mt-4 text-base leading-7 text-gray-700">
-            「こんなことは可能でしょうか？」という段階でも大歓迎です。
-            <br />
-            まだ仕様が決まっていなくても構いません。まずはお気軽にご相談ください。
-            <br />
-            {PAYMENT_REASSURANCE}
+            仕様が決まっていなくても大丈夫です。
           </p>
+          <ol className="mt-6 grid grid-cols-3 gap-2 md:gap-4">
+            {STEPS.map((step, index) => (
+              <li key={step.title} className="flex flex-col items-center">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-red-600 text-sm font-bold text-white">
+                  {index + 1}
+                </span>
+                <span className="mt-2 text-sm font-bold text-gray-900 md:text-base">{step.title}</span>
+                <span className="mt-1 text-xs leading-5 text-gray-600 md:text-sm">{step.note}</span>
+              </li>
+            ))}
+          </ol>
         </header>
 
         <section className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">

@@ -82,7 +82,7 @@ export default async function ItemDetailPage({ params }: ItemDetailPageProps) {
           <p className="text-xs text-gray-500 mb-2">{ITEM_CATEGORY_LABELS[item.category]}</p>
           <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">{item.name}</h1>
           <p className="text-base font-semibold text-gray-900 leading-7 mb-4 pl-4 border-l-4 border-red-600">
-            {itemOverview(item)}
+            {item.summary}
           </p>
           <p className="text-base text-gray-700 leading-7 mb-6 whitespace-pre-line">
             {renderInlineMarkup(item.description)}
@@ -210,6 +210,7 @@ export default async function ItemDetailPage({ params }: ItemDetailPageProps) {
               label={itemConsultLabel(item)}
               item={item.id}
               showHelperText={!item.ctaHref}
+              undecidedLabel="仕様は未定でOK"
             />
             {item.ctaHref && (
               <p className="text-center text-sm text-gray-500">

@@ -22,7 +22,7 @@ export function leadTimeText(item: Item): string | undefined {
   return item.leadTime?.startsWith("ご相談時") ? undefined : item.leadTime;
 }
 
-/** 商品ページ冒頭と meta description に使う、価格・納期まで含めた要約 */
+/** 商品ページの meta description に使う、価格・納期まで含めた要約 */
 export function itemOverview(item: Item): string {
   const price = priceText(item);
   const leadTime = leadTimeText(item);

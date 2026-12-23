@@ -10,6 +10,7 @@ interface ConsultCTAProps {
   location: string;
   variant?: "primary" | "inline" | "footer";
   showHelperText?: boolean;
+  undecidedLabel?: string;
   showAltChannels?: boolean;
   dark?: boolean;
   className?: string;
@@ -32,6 +33,7 @@ export const ConsultCTA = ({
   location,
   variant = "primary",
   showHelperText = true,
+  undecidedLabel,
   showAltChannels = false,
   dark = false,
   className = "",
@@ -50,7 +52,10 @@ export const ConsultCTA = ({
         {label}
       </Link>
       {showHelperText && (
-        <ConsultHelperText className={`text-sm ${dark ? "text-gray-300" : "text-gray-500"}`} />
+        <ConsultHelperText
+          undecidedLabel={undecidedLabel}
+          className={`text-sm ${dark ? "text-gray-300" : "text-gray-500"}`}
+        />
       )}
       {showAltChannels && <AltContactChannels location={location} tone={dark ? "onDark" : "muted"} />}
     </div>
