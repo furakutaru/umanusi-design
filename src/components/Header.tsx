@@ -15,16 +15,15 @@ const MENU_GROUPS = [
     children: [
       { label: '対応アイテム', href: '/items' },
       { label: '制作事例', href: '/works' },
-    ],
-  },
-  {
-    label: '料金・流れ',
-    children: [
-      { label: '料金', href: '/price' },
       { label: '制作の流れ', href: '/#process' },
-      { label: 'よくある質問', href: '/faq' },
     ],
   },
+];
+
+// 相談前によく見られるページは、開閉メニューに入れず1階層目に直接出す
+const DIRECT_LINKS = [
+  { label: '料金', href: '/price' },
+  { label: 'よくある質問', href: '/faq' },
 ];
 
 function AnimatedAccordion({ open, children }: { open: boolean; children: React.ReactNode }) {
@@ -94,6 +93,16 @@ export const Header = () => {
             </div>
           ))}
 
+          {DIRECT_LINKS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="text-white font-bold text-sm hover:text-red-400 transition-colors py-2 whitespace-nowrap"
+            >
+              {item.label}
+            </Link>
+          ))}
+
           <Link
             href={CONTACT_HUB_PATH}
             onClick={handleCtaClick}
@@ -150,6 +159,17 @@ export const Header = () => {
                       </li>
                     ))}
                   </AnimatedAccordion>
+                </li>
+              ))}
+              {DIRECT_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="block w-full text-lg font-bold text-gray-800 hover:text-red-600 transition-colors"
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
                 </li>
               ))}
               <li className="mt-6">
