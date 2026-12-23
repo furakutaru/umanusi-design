@@ -53,14 +53,22 @@ export default function ContactHubPage() {
           <p className="mt-4 text-base leading-7 text-gray-700">
             仕様が決まっていなくても大丈夫です。
           </p>
-          <ol className="mt-6 grid grid-cols-3 gap-2 md:gap-4">
+          <ol className="mx-auto mt-6 flex max-w-[520px] items-start justify-center rounded-2xl bg-red-50 px-2 py-4 md:px-6 md:py-5">
             {STEPS.map((step, index) => (
-              <li key={step.title} className="flex flex-col items-center">
+              <li key={step.title} className="relative flex flex-1 flex-col items-center">
+                {index > 0 && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-0 top-4 -translate-x-1/2 -translate-y-1/2 text-xl leading-none text-red-600"
+                  >
+                    ›
+                  </span>
+                )}
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-red-600 text-sm font-bold text-white">
                   {index + 1}
                 </span>
                 <span className="mt-2 text-sm font-bold text-gray-900 md:text-base">{step.title}</span>
-                <span className="mt-1 text-xs leading-5 text-gray-600 md:text-sm">{step.note}</span>
+                <span className="mt-1 whitespace-nowrap text-[11px] leading-5 text-gray-600 md:text-sm">{step.note}</span>
               </li>
             ))}
           </ol>

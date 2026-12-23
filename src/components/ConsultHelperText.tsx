@@ -13,10 +13,10 @@ export const ConsultHelperText = ({
   undecidedLabel = "内容が未定でもOK",
 }: ConsultHelperTextProps) => {
   return (
-    <ul className={`flex flex-wrap justify-center gap-x-4 gap-y-1 ${className}`}>
+    <ul className={`flex flex-wrap justify-center gap-x-3 gap-y-1 ${className}`}>
       {[undecidedLabel, PAYMENT_REASSURANCE_SHORT].map((text) => (
         <li key={text} className="whitespace-nowrap">
-          <span aria-hidden="true">✓ </span>
+          <span aria-hidden="true">✅ </span>
           {text}
         </li>
       ))}
