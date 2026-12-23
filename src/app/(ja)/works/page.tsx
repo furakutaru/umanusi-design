@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { jaMetadata } from "@/lib/jaMetadata";
 import Link from "next/link";
 import { WORKS } from "@/data/works";
 import { WorkCard } from "@/components/WorkCard";
 import { ConsultCTA } from "@/components/ConsultCTA";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = jaMetadata({
   title: "制作事例",
   description:
     "UMANUSI Designがこれまでに制作した、馬主・厩舎・牧場向けのオリジナルグッズの実績をご紹介します。",
-};
+  path: "/works",
+});
 
 export default function WorksPage() {
   return (

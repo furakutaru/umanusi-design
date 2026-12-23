@@ -8,6 +8,10 @@ import { WorkCard } from "@/components/WorkCard";
 import { ExternalLinkIcon } from "@/components/ExternalLinkIcon";
 import { ConsultCTA } from "@/components/ConsultCTA";
 import { AnimatedUnderline } from "@/components/AnimatedUnderline";
+import { JsonLd } from "@/components/en/JsonLd";
+import { graph } from "@/lib/enJsonLd";
+import { breadcrumbJsonLd, jaOrganizationJsonLd, workJsonLd } from "@/lib/jaJsonLd";
+import { jaMetadata } from "@/lib/jaMetadata";
 import { StoryGallery } from "@/components/StoryGallery";
 
 // ストーリー本文の簡易マークアップ:
@@ -55,10 +59,11 @@ export async function generateMetadata({ params }: WorkDetailPageProps): Promise
   const { id } = await params;
   const work = WORKS.find((w) => w.id === id);
   if (!work) return {};
-  return {
+  return jaMetadata({
     title: work.title,
     description: work.description,
-  };
+    path: `/works/${work.id}`,
+  });
 }
 
 export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
@@ -71,6 +76,13 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
 
   return (
     <main className="w-full pt-20 bg-neutral-900 min-h-screen">
+      <JsonLd
+        data={graph(
+          jaOrganizationJsonLd(),
+          workJsonLd(work),
+          breadcrumbJsonLd(["制作事例", "/works"], [work.title, `/works/${work.id}`])
+        )}
+      />
       <section className="w-full py-12 md:py-16">
         <div className="max-w-[900px] mx-auto px-4">
           <Link href="/works" className="inline-block text-sm text-gray-400 hover:text-white mb-6">

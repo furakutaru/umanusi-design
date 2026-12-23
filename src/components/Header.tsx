@@ -20,9 +20,9 @@ const MENU_GROUPS = [
   {
     label: '料金・流れ',
     children: [
-      { label: '料金', href: '/#price' },
+      { label: '料金', href: '/price' },
       { label: '制作の流れ', href: '/#process' },
-      { label: 'よくある質問', href: '/#faq' },
+      { label: 'よくある質問', href: '/faq' },
     ],
   },
 ];

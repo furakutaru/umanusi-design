@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { jaMetadata } from "@/lib/jaMetadata";
 import Link from "next/link";
-import { CONSULT_FORM_PATH, MCARD_FORM_PATH, ORDER_FORM_PATH } from "@/data/contact";
+import { CONSULT_FORM_PATH, MCARD_FORM_PATH, ORDER_FORM_PATH, PAYMENT_REASSURANCE } from "@/data/contact";
 import { ContactChannelCards } from "@/components/ContactChannelCards";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = jaMetadata({
   title: "ご相談・お問い合わせ",
   description:
     "UMANUSI Designへのご相談・ご依頼はこちらから。まだ仕様が決まっていない段階でもお気軽にどうぞ。",
-};
+  path: "/contact",
+});
 
 function Card({
   href,
@@ -46,6 +48,8 @@ export default function ContactHubPage() {
             「こんなことは可能でしょうか？」という段階でも大歓迎です。
             <br />
             まだ仕様が決まっていなくても構いません。まずはお気軽にご相談ください。
+            <br />
+            {PAYMENT_REASSURANCE}
           </p>
         </header>
 
@@ -84,7 +88,7 @@ export default function ContactHubPage() {
             料金やお支払い、納期などよくあるご質問をまとめています。
           </p>
           <Link
-            href="/#faq"
+            href="/faq"
             className="mt-4 inline-block text-sm font-semibold text-red-600 underline"
           >
             よくある質問を見る

@@ -1,4 +1,5 @@
 import React from "react";
+import { PAYMENT_REASSURANCE } from "../data/contact";
 
 interface ConsultHelperTextProps {
   className?: string;
@@ -11,6 +12,8 @@ export const ConsultHelperText = ({ className = "" }: ConsultHelperTextProps) =>
       商品・数量・デザイン未定でOK！
       <br />
       「○○号で何か作りたい」だけでも大丈夫です。
+      <br />
+      {PAYMENT_REASSURANCE}
     </p>
   );
 };

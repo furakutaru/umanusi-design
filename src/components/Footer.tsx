@@ -14,17 +14,17 @@ export const Footer = () => {
     <footer className="w-full bg-red-700">
       <section id="contact" className="w-full bg-red-700 py-12 md:py-16">
         <div className="max-w-[800px] mx-auto px-4 flex flex-col items-center gap-8 md:gap-10">
-          <h1 ref={titleRef.ref} className={`fade-in${titleRef.isVisible ? ' is-visible' : ''} text-3xl md:text-4xl font-bold text-white text-center`}>
+          <h2 ref={titleRef.ref} className={`fade-in${titleRef.isVisible ? ' is-visible' : ''} text-3xl md:text-4xl font-bold text-white text-center`}>
             ご相談・お問い合わせ
-          </h1>
-          <h2
+          </h2>
+          <p
             ref={subtitleRef.ref}
             style={{ transitionDelay: '0.3s' }}
             className={`fade-in${subtitleRef.isVisible ? ' is-visible' : ''} mt-4 text-lg md:text-xl font-semibold text-white text-center`}
           >
             ご依頼はもちろん、『こんなことは可能でしょうか？』といったご相談も
             いつでもお気軽にお寄せください。よろしくお願いいたします。
-          </h2>
+          </p>
           <div ref={buttonRef.ref} style={{ transitionDelay: '0.6s' }} className={`fade-in${buttonRef.isVisible ? ' is-visible' : ''} w-full flex justify-center`}>
             <ConsultCTA location="footer" variant="footer" dark />
           </div>

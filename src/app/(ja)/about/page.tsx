@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { jaMetadata } from "@/lib/jaMetadata";
 import Link from "next/link";
 import { ProfileImage } from "@/components/ProfileImage";
 import { ConsultCTA } from "@/components/ConsultCTA";
 import { NOTE_ARTICLES } from "@/data/notes";
 import { NOTE_URL } from "@/data/contact";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = jaMetadata({
   title: "馬主デザイナーについて",
   description:
     "UMANUSI Designを運営する馬主デザイナー・UMAのプロフィール。地方競馬の馬主とデザイナーという2つの視点から、愛馬の記念品や競馬関連グッズの制作をサポートします。",
-};
+  path: "/about",
+});
 
 const VALUE_POINTS = [
   {

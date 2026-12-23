@@ -21,10 +21,10 @@ export default function Process() {
       {/* コンテンツラッパー */}
       <div className="relative z-20 flex flex-col items-center w-full max-w-[1200px] mx-auto px-4">
         <FadeIn as="header" className="text-center mb-8 md:mb-12">
-          <h1 className="text-3xl md:text-4xl font-bold text-white">制作プロセス・納期</h1>
-          <h2 className="mt-4 text-lg md:text-xl font-semibold text-white">
+          <h2 className="text-3xl md:text-4xl font-bold text-white">制作プロセス・納期</h2>
+          <p className="mt-4 text-lg md:text-xl font-semibold text-white">
             安心してご依頼いただけるよう、明確なプロセスでお進めします
-          </h2>
+          </p>
         </FadeIn>
 
         {/* カード：左から順にフェードイン */}

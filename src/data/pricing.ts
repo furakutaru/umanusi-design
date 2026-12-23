@@ -1,6 +1,15 @@
+import { ITEMS, type Item } from "./items";
+
+// 価格の唯一の出どころは items.ts。ここでは「どの商品をどのカードに載せるか」だけを決める。
+// 金額をこのファイルに直接書かないこと（商品ページ・llms.txt と食い違う原因になる）。
+
+export const QUOTE_LABEL = "個別見積り";
+
 export interface PriceEntry {
+  id: string;
   serviceName: string;
-  price: string;
+  // 未設定なら個別見積り
+  price?: string;
 }
 
 export interface PriceCard {
@@ -8,61 +17,55 @@ export interface PriceCard {
   items: PriceEntry[];
 }
 
+function getItem(id: string): Item {
+  const item = ITEMS.find((i) => i.id === id);
+  if (!item) throw new Error(`pricing: unknown item id "${id}"`);
+  return item;
+}
+
+function entry(id: string, serviceName?: string): PriceEntry {
+  const item = getItem(id);
+  return { id, serviceName: serviceName ?? item.name, price: item.price };
+}
+
 export const DESIGN_PRICE_CARDS: PriceCard[] = [
   {
     title: "記念品・メモリアルグッズ",
     items: [
-      { serviceName: "蹄鉄盾", price: "20,000〜" },
-      { serviceName: "勝利写真", price: "20,000〜" },
-      { serviceName: "トレーディングカード（一種）", price: "10,000〜" },
-      { serviceName: "記念冊子", price: "20,000〜" },
+      entry("shoe-shield", "蹄鉄盾"),
+      entry("victory-photo", "勝利写真"),
+      entry("trading-card", "トレーディングカード（一種）"),
+      entry("memorial-booklet"),
     ],
   },
   {
     title: "応援グッズ・アパレル",
-    items: [
-      { serviceName: "横断幕", price: "10,000〜" },
-      { serviceName: "Tシャツ／ポロシャツ", price: "10,000〜" },
-      { serviceName: "応援タオル", price: "10,000〜" },
-      { serviceName: "キャップ", price: "15,000〜" },
-      { serviceName: "アクリルスタンド", price: "10,000〜" },
-    ],
+    items: [entry("banner"), entry("tshirt"), entry("towel"), entry("cap"), entry("acrylic-stand")],
   },
   {
     title: "ロゴ・デザイン",
-    items: [
-      { serviceName: "馬名／厩舎／牧場ロゴ", price: "30,000〜" },
-      { serviceName: "オーダーメイド名刺", price: "8,000〜" },
-    ],
+    items: [entry("logo"), entry("namecard-custom", "オーダーメイド名刺")],
   },
 ];
 
 export interface PrintPriceEntry {
+  id: string;
   productName: string;
-  amount: string;
-  additionalText: string;
+  example: string;
 }
 
+// 商品ページの「参考印刷代」から、※以降の補足を除いた部分を使う
 export const PRINT_PRICE_EXAMPLES: PrintPriceEntry[] = [
-  { productName: "名刺20部両面カラー", amount: "1,050", additionalText: "（送料込み）" },
-  { productName: "横断幕90×110cm", amount: "5,845", additionalText: "（送料込み）" },
-  {
-    productName: "キャッププリント15個",
-    amount: "35,000",
-    additionalText: "（送料、キャップ代込み）",
-  },
-  {
-    productName: "トレーディングカード1種20枚",
-    amount: "1,920",
-    additionalText: "（送料込み）",
-  },
-  {
-    productName: "アクリルスタンド5個75×100mm",
-    amount: "7,442",
-    additionalText: "（送料込み）",
-  },
-  { productName: "タオル5枚", amount: "7,760", additionalText: "（送料込み）" },
-];
+  "namecard-custom",
+  "banner",
+  "cap",
+  "trading-card",
+  "acrylic-stand",
+  "towel",
+].map((id) => {
+  const item = getItem(id);
+  return { id, productName: item.name, example: (item.printPriceExample ?? QUOTE_LABEL).split("※")[0].trim() };
+});
 
 export const PRICING_NOTES = [
   "詳細な価格は、デザインの複雑さや数量によって変動する場合があります。お気軽にお問い合わせください。",

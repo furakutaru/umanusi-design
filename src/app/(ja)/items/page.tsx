@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { jaMetadata } from "@/lib/jaMetadata";
 import { ITEMS, ITEM_CATEGORY_LABELS, type ItemCategory } from "@/data/items";
 import { ItemCard } from "@/components/ItemCard";
 import { ConsultCTA } from "@/components/ConsultCTA";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = jaMetadata({
   title: "対応アイテム一覧",
   description:
     "愛馬の記念グッズから馬主活動のためのデザインまで、UMANUSI Designが対応できるアイテムをご紹介します。リストに無いものもご相談可能です。",
-};
+  path: "/items",
+});
 
 const CATEGORY_ORDER: ItemCategory[] = ["memorial", "wear", "business", "other"];
 
@@ -28,9 +30,9 @@ export default function ItemsPage() {
             if (items.length === 0) return null;
             return (
               <div key={category} id={category} className="mb-12 md:mb-16 scroll-mt-28">
-                <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-6 pb-2 border-b-2 border-red-600 inline-block">
+                <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-6 pb-2 border-b-2 border-red-600 inline-block">
                   {ITEM_CATEGORY_LABELS[category]}
-                </h3>
+                </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                   {items.map((item) => (
                     <ItemCard key={item.id} item={item} />

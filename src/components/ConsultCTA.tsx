@@ -15,6 +15,8 @@ interface ConsultCTAProps {
   className?: string;
   href?: string;
   label?: string;
+  // 商品ページから使う場合の商品id（計測用）
+  item?: string;
 }
 
 const VARIANT_CLASSES: Record<NonNullable<ConsultCTAProps["variant"]>, string> = {
@@ -35,10 +37,11 @@ export const ConsultCTA = ({
   className = "",
   href = CONTACT_HUB_PATH,
   label = "馬主デザイナーに相談する",
+  item,
 }: ConsultCTAProps) => {
   const handleClick = () => {
-    sendEvent("contact_form_click", { location });
-    sendEvent("cta_click", { location });
+    sendEvent("contact_form_click", { location, item });
+    sendEvent("cta_click", { location, item });
   };
 
   return (

@@ -1,11 +1,12 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { buildEnLlmsSection } from "@/lib/enLlms";
+import { renderJaLlms } from "@/lib/jaLlms";
 
 // /llms.txt をビルド時に生成する。
 // 英語セクションは src/data/en/catalog.ts の価格データから生成し、先頭に置く
 // （英語サイトを評価する AI が、日本語本文を読み進めずに英語の要約へ届くようにするため）。
-// 日本語本文は src/content/llms.ja.txt（手編集。以前の public/llms.txt）をそのまま後ろに付ける。
+// 日本語本文は src/content/llms.ja.txt（手編集）の商品一覧を src/data/items.ts から埋めて後ろに付ける。
 export const dynamic = "force-static";
 
 const HEADER = [
@@ -16,7 +17,9 @@ const HEADER = [
 ].join("\n");
 
 export function GET() {
-  const japanese = readFileSync(path.join(process.cwd(), "src/content/llms.ja.txt"), "utf8");
+  const japanese = renderJaLlms(
+    readFileSync(path.join(process.cwd(), "src/content/llms.ja.txt"), "utf8")
+  );
   const body = `${HEADER}\n${buildEnLlmsSection()}\n---\n\n${japanese}`;
 
   return new Response(body, {
