@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { AIRTABLE_TABLE_INQUIRIES, createAirtableRecord, nowInJST } from "@/lib/airtable";
+import { ITEMS } from "@/data/items";
 import { sendConfirmationMail, sendNotificationMail } from "@/lib/mail";
 
 export async function POST(req: Request) {
@@ -7,6 +8,7 @@ export async function POST(req: Request) {
     name?: string;
     email?: string;
     message?: string;
+    itemId?: string;
     awareness?: string[];
     utm?: string;
     agree?: boolean;
@@ -18,7 +20,11 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "invalid_body" }, { status: 400 });
   }
 
-  const { name, email, message, awareness, utm, agree } = body;
+  const { name, email, itemId, awareness, utm, agree } = body;
+
+  // 商品ページ経由の相談は、専用の列を増やさず本文の先頭に商品名を付けて記録する
+  const itemName = itemId ? ITEMS.find((item) => item.id === itemId)?.name : undefined;
+  const message = body.message && itemName ? `【ご相談のアイテム】${itemName}\n${body.message}` : body.message;
 
   if (!email || !message || !agree) {
     return NextResponse.json({ ok: false, error: "missing_required_fields" }, { status: 400 });

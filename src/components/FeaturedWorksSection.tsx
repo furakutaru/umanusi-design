@@ -8,10 +8,10 @@ export const FeaturedWorksSection = () => {
     <section id="portfolio" className="w-full bg-neutral-900 py-8 md:py-16">
       <div className="max-w-[1200px] mx-auto px-4">
         <header className="text-center mb-8 md:mb-12">
-          <h1 className="text-3xl md:text-4xl font-bold text-white">制作実績</h1>
-          <h2 className="mt-4 text-lg md:text-xl font-semibold text-white">
+          <h2 className="text-3xl md:text-4xl font-bold text-white">制作実績</h2>
+          <p className="mt-4 text-lg md:text-xl font-semibold text-white">
             これまでのデザイン実績の一部をご紹介します
-          </h2>
+          </p>
         </header>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
           {FEATURED_WORKS.map((work) => (

@@ -1,7 +1,6 @@
 'use client';
 import React from "react";
 import { HeroButtons } from "./HeroButtons";
-import { AltContactChannels } from "./AltContactChannels";
 import { ConsultHelperText } from "./ConsultHelperText";
 import { useFadeInOnScroll } from "../hooks/useFadeInOnScroll";
 
@@ -23,9 +22,6 @@ export const HeroContent = () => {
         <HeroButtons />
       </div>
       <ConsultHelperText className="mt-6 text-sm md:text-base text-white/80 drop-shadow-md" />
-      <div className="drop-shadow-md">
-        <AltContactChannels location="hero" tone="onDark" />
-      </div>
     </div>
   );
 };

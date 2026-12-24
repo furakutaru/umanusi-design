@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
+import { jaMetadata } from "@/lib/jaMetadata";
 import Link from "next/link";
 import { CONSULT_FORM_PATH, MCARD_FORM_PATH, ORDER_FORM_PATH } from "@/data/contact";
 import { ContactChannelCards } from "@/components/ContactChannelCards";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = jaMetadata({
   title: "ご相談・お問い合わせ",
   description:
     "UMANUSI Designへのご相談・ご依頼はこちらから。まだ仕様が決まっていない段階でもお気軽にどうぞ。",
-};
+  path: "/contact",
+});
+
+const STEPS = [
+  { title: "ひとこと相談", note: "未定のままでOK" },
+  { title: "お見積り", note: "内容と金額を確認" },
+  { title: "制作・お届け", note: "お支払いは到着後" },
+];
 
 function Card({
   href,
@@ -43,10 +51,27 @@ export default function ContactHubPage() {
             ご相談・お問い合わせ
           </h1>
           <p className="mt-4 text-base leading-7 text-gray-700">
-            「こんなことは可能でしょうか？」という段階でも大歓迎です。
-            <br />
-            まだ仕様が決まっていなくても構いません。まずはお気軽にご相談ください。
+            仕様が決まっていなくても大丈夫です。
           </p>
+          <ol className="mx-auto mt-6 flex max-w-[520px] items-start justify-center rounded-2xl bg-red-50 px-2 py-4 md:px-6 md:py-5">
+            {STEPS.map((step, index) => (
+              <li key={step.title} className="relative flex flex-1 flex-col items-center">
+                {index > 0 && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-0 top-4 -translate-x-1/2 -translate-y-1/2 text-xl leading-none text-red-600"
+                  >
+                    ›
+                  </span>
+                )}
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-red-600 text-sm font-bold text-white">
+                  {index + 1}
+                </span>
+                <span className="mt-2 text-sm font-bold text-gray-900 md:text-base">{step.title}</span>
+                <span className="mt-1 whitespace-nowrap text-[11px] leading-5 text-gray-600 md:text-sm">{step.note}</span>
+              </li>
+            ))}
+          </ol>
         </header>
 
         <section className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -84,7 +109,7 @@ export default function ContactHubPage() {
             料金やお支払い、納期などよくあるご質問をまとめています。
           </p>
           <Link
-            href="/#faq"
+            href="/faq"
             className="mt-4 inline-block text-sm font-semibold text-red-600 underline"
           >
             よくある質問を見る

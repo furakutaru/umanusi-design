@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { jaMetadata } from "@/lib/jaMetadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = jaMetadata({
   title: "個人情報の取り扱いについて",
   description: "UMANUSI Designにおける個人情報の取り扱いについてご案内します。",
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPolicyPage() {
   return (

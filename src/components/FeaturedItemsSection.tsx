@@ -8,10 +8,10 @@ export const FeaturedItemsSection = () => {
     <section id="items" className="w-full bg-gray-50 py-8 md:py-16">
       <div className="max-w-[1200px] mx-auto px-4">
         <header className="text-center mb-8 md:mb-12">
-          <h1 className="text-3xl md:text-4xl font-bold text-black">代表アイテム</h1>
-          <h2 className="mt-4 text-lg md:text-xl font-semibold text-gray-800">
+          <h2 className="text-3xl md:text-4xl font-bold text-black">代表アイテム</h2>
+          <p className="mt-4 text-lg md:text-xl font-semibold text-gray-800">
             実績のある代表的なアイテムをご紹介します
-          </h2>
+          </p>
         </header>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
           {FEATURED_ITEMS.map((item) => (

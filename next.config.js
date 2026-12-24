@@ -10,6 +10,23 @@ const itemAliases = {
   tapestry: ["tapestries", "banner", "banners", "winners-tapestry", "winner-tapestry"],
 };
 
+// 日本語ページの推測URL → 実在するページ
+const jaRedirects = {
+  "/price": ["/pricing", "/prices", "/cost", "/fee", "/plan", "/plans"],
+  "/faq": ["/faqs", "/qa", "/help"],
+  "/items": ["/item", "/products", "/product", "/goods", "/service", "/services"],
+  "/works": ["/work", "/portfolio", "/case", "/cases", "/gallery"],
+  "/about": ["/profile", "/about-us"],
+  "/contact": ["/contact-us", "/inquiry", "/form"],
+  "/contact/consult": ["/consult"],
+  "/contact/order": ["/order"],
+  "/items/shoe-shield": ["/items/horseshoe", "/items/shield"],
+  "/items/trading-card": ["/items/trading-cards", "/items/card"],
+  "/items/acrylic-stand": ["/items/acrylic", "/items/acrylic-stands"],
+  "/items/namecard-custom": ["/items/namecard", "/items/business-card"],
+  "/items/tshirt": ["/items/t-shirt"],
+};
+
 function buildRedirects() {
   const rules = [];
   const add = (source, destination) => rules.push({ source, destination, permanent: true });
@@ -46,6 +63,10 @@ function buildRedirects() {
   ["contact-us", "enquiry", "inquiry"].forEach((name) => add(`/en/${name}`, "/en/contact"));
   ["terms-of-sale", "terms-and-conditions", "tos"].forEach((name) => add(`/en/${name}`, "/en/terms"));
   ["privacy-policy"].forEach((name) => add(`/en/${name}`, "/en/privacy"));
+
+  Object.entries(jaRedirects).forEach(([destination, sources]) => {
+    sources.forEach((source) => add(source, destination));
+  });
 
   return rules;
 }

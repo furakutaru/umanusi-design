@@ -8,6 +8,13 @@ import { ItemImageGallery } from "@/components/ItemImageGallery";
 import { ExternalLinkIcon } from "@/components/ExternalLinkIcon";
 import { ConsultCTA } from "@/components/ConsultCTA";
 import { FAQItem } from "@/components/FAQItem";
+import { StickyConsultBar } from "@/components/StickyConsultBar";
+import { JsonLd } from "@/components/en/JsonLd";
+import { PAYMENT_REASSURANCE } from "@/data/contact";
+import { graph } from "@/lib/enJsonLd";
+import { itemConsultHref, itemConsultLabel, itemOverview } from "@/lib/itemFacts";
+import { breadcrumbJsonLd, itemJsonLd, jaOrganizationJsonLd } from "@/lib/jaJsonLd";
+import { jaMetadata } from "@/lib/jaMetadata";
 import { renderInlineMarkup } from "@/lib/textMarkup";
 
 interface ItemDetailPageProps {
@@ -22,10 +29,11 @@ export async function generateMetadata({ params }: ItemDetailPageProps): Promise
   const { id } = await params;
   const item = ITEMS.find((i) => i.id === id);
   if (!item) return {};
-  return {
+  return jaMetadata({
     title: item.name,
-    description: item.description,
-  };
+    description: itemOverview(item),
+    path: `/items/${item.id}`,
+  });
 }
 
 const CATEGORY_COLORS: Record<string, string> = {
@@ -50,7 +58,14 @@ export default async function ItemDetailPage({ params }: ItemDetailPageProps) {
     : undefined;
 
   return (
-    <main className="w-full pt-20 bg-white">
+    <main className="w-full pt-20 pb-24 lg:pb-0 bg-white">
+      <JsonLd
+        data={graph(
+          jaOrganizationJsonLd(),
+          itemJsonLd(item),
+          breadcrumbJsonLd(["対応アイテム一覧", "/items"], [item.name, `/items/${item.id}`])
+        )}
+      />
       <section className="w-full py-12 md:py-16">
         <div className="max-w-[900px] mx-auto px-4">
           <Link href="/items" className="inline-block text-sm text-gray-500 hover:text-red-600 mb-6">
@@ -66,6 +81,9 @@ export default async function ItemDetailPage({ params }: ItemDetailPageProps) {
 
           <p className="text-xs text-gray-500 mb-2">{ITEM_CATEGORY_LABELS[item.category]}</p>
           <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">{item.name}</h1>
+          <p className="text-base font-semibold text-gray-900 leading-7 mb-4 pl-4 border-l-4 border-red-600">
+            {item.summary}
+          </p>
           <p className="text-base text-gray-700 leading-7 mb-6 whitespace-pre-line">
             {renderInlineMarkup(item.description)}
           </p>
@@ -188,13 +206,17 @@ export default async function ItemDetailPage({ params }: ItemDetailPageProps) {
           <div className="flex flex-col items-center gap-2 mb-14">
             <ConsultCTA
               location="item_detail"
-              href={item.ctaHref}
-              label={item.ctaLabel}
+              href={itemConsultHref(item)}
+              label={itemConsultLabel(item)}
+              item={item.id}
               showHelperText={!item.ctaHref}
+              undecidedLabel="仕様は未定でOK"
             />
             {item.ctaHref && (
               <p className="text-center text-sm text-gray-500">
                 UmanusiRewardへの登録がまだの方は、登録後にお申し込みください。
+                <br />
+                {PAYMENT_REASSURANCE}
               </p>
             )}
           </div>
@@ -213,6 +235,7 @@ export default async function ItemDetailPage({ params }: ItemDetailPageProps) {
           )}
         </div>
       </section>
+      <StickyConsultBar href={itemConsultHref(item)} label={itemConsultLabel(item)} item={item.id} />
     </main>
   );
 }

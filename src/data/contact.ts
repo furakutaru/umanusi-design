@@ -2,6 +2,9 @@ export const CONTACT_HUB_PATH = "/contact";
 export const CONSULT_FORM_PATH = "/contact/consult";
 export const ORDER_FORM_PATH = "/contact/order";
 export const MCARD_FORM_PATH = "/contact/mcard";
+// 日本語版（後払い）専用の案内文。英語版は注文時決済なので使わないこと
+export const PAYMENT_REASSURANCE = "お支払いは商品到着後でOK（先払い不要）。";
+export const PAYMENT_REASSURANCE_SHORT = "お支払いは商品到着後";
 export const PRIVACY_POLICY_PATH = "/privacy";
 export const X_HANDLE = "@furakutaru";
 export const X_URL = "https://x.com/furakutaru";
