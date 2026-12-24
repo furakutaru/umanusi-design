@@ -43,7 +43,7 @@ export const ContactChannelCards = () => {
         className="flex-1 rounded-xl border border-gray-200 bg-white p-4 text-center transition-colors hover:border-red-600"
       >
         <p className="font-semibold text-gray-900">公式LINE</p>
-        <p className="mt-1 text-xs text-gray-500">じっくり相談したい方に</p>
+        <p className="mt-1 text-xs text-gray-500">写真もそのまま送れます</p>
         <p className="mt-2 text-sm text-red-600 underline">友だち追加</p>
       </a>
     </div>

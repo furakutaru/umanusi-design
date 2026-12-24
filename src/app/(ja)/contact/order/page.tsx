@@ -3,6 +3,8 @@ import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { getStoredUtm } from "@/lib/utm";
 import { sendEvent } from "@/lib/analytics";
+import { AWARENESS_OPTIONS } from "@/data/contact";
+import { LinePhotoNote } from "@/components/LinePhotoNote";
 
 const ITEM_OPTIONS = [
   "名刺",
@@ -23,13 +25,6 @@ const ITEM_OPTIONS = [
 const CONTACT_METHOD_OPTIONS = ["メール", "X DM", "LINE", "指定なし"];
 
 const PAYMENT_OPTIONS = ["銀行振込", "PayPay", "PayPal（クレジットカード）", "未定・相談したい"];
-
-const AWARENESS_OPTIONS = [
-  "ご紹介（知人・関係者）",
-  "インターネット検索",
-  "SNS（X, Instagramなど）",
-  "その他",
-];
 
 export default function OrderFormPage() {
   const [name, setName] = useState("");
@@ -108,6 +103,11 @@ export default function OrderFormPage() {
             <br />
             内容を確認のうえ、ご記入いただいたメールアドレスへご連絡いたします。
           </p>
+          <LinePhotoNote
+            location="order_done"
+            className="mt-6 rounded-lg border border-gray-200 bg-white px-4 py-4 text-sm leading-7 text-gray-700"
+            suffix="フォームに書いたお名前かメールアドレスを添えてください。"
+          />
           <Link
             href="/"
             className="mt-8 inline-block rounded-full bg-red-600 px-8 py-3 text-sm font-bold text-white transition-all duration-200 ease-out hover:scale-105"
@@ -212,7 +212,7 @@ export default function OrderFormPage() {
               className="rounded-lg border border-gray-300 px-4 py-3 text-sm focus:border-red-600 focus:outline-none"
             />
             <span className="text-xs text-gray-500">
-              サイズ・枚数などの細かい仕様は、送信後にメールで確認させていただきます。参考資料がある場合はメールでお送りください。
+              サイズ・枚数などの細かい仕様は、送信後にメールで確認させていただきます。写真は、送信後に公式LINEからも送れます。その他の参考資料はメールでお送りください。
             </span>
           </label>
 

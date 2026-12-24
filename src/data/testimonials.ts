@@ -2,9 +2,62 @@ export interface Testimonial {
   id: string;
   customer: string;
   testimonial: string;
+  // 制作事例にひもづく声だけに設定する。文言は works.ts の本文にある言葉をそのまま使い、推測でひもづけない
+  workId?: string;
+  // その声が指しているアイテム（商品ページでの表示と、事例リンクの文言に使う）
+  itemId?: string;
+  itemLabel?: string;
 }
 
 export const TESTIMONIALS: Testimonial[] = [
+  {
+    id: "namura-lilac-shield",
+    customer: "ナムラライラック号のオーナー様",
+    testimonial: "バッチリです！思ったよりも大きくてビビりましたが、大変ヨシ！",
+    workId: "namura-lilac",
+    itemId: "shoe-shield",
+    itemLabel: "蹄鉄盾",
+  },
+  {
+    id: "hasegawa-namecard",
+    customer: "長谷川剛史調教師",
+    testimonial: "しっかりと三毛猫です、可愛く作ってもらって大満足",
+    workId: "hasegawa-namecard",
+    itemId: "namecard-custom",
+    itemLabel: "名刺",
+  },
+  {
+    id: "south-express-shield",
+    customer: "サウスエクスプレス号のオーナー様",
+    testimonial: "ようやく引退した愛馬にも顔向けが出来そうでホッとしております",
+    workId: "south-express-shield",
+    itemId: "shoe-shield",
+    itemLabel: "蹄鉄盾",
+  },
+  {
+    id: "sun-or-slice-stand",
+    customer: "サンオルソーライズ号のオーナー様",
+    testimonial: "とても重厚感のあるシッカリとしたものに仕上げて頂き、どうもありがとうございました！",
+    workId: "sun-or-slice-stand",
+    itemId: "acrylic-stand",
+    itemLabel: "アクリルスタンド",
+  },
+  {
+    id: "namura-lilac-banner",
+    customer: "ナムラライラック号のオーナー様",
+    testimonial: "大変素敵に仕上がりました！",
+    workId: "namura-lilac",
+    itemId: "banner",
+    itemLabel: "横断幕",
+  },
+  {
+    id: "sun-or-slice-shield",
+    customer: "サンオルソーライズ号のオーナー様",
+    testimonial: "額縁届きました！素晴らしい出来栄えに仕上げて頂き、どうもありがとうございます！",
+    workId: "sun-or-slice-shield",
+    itemId: "shoe-shield",
+    itemLabel: "蹄鉄盾",
+  },
   {
     id: "t-customer",
     customer: "T様",

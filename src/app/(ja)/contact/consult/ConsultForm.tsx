@@ -3,14 +3,8 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { getStoredUtm } from "@/lib/utm";
 import { sendEvent } from "@/lib/analytics";
-import { PAYMENT_REASSURANCE } from "@/data/contact";
-
-const AWARENESS_OPTIONS = [
-  "ご紹介（知人・関係者）",
-  "インターネット検索",
-  "SNS（X, Instagramなど）",
-  "その他",
-];
+import { AWARENESS_OPTIONS, PAYMENT_REASSURANCE } from "@/data/contact";
+import { LinePhotoNote } from "@/components/LinePhotoNote";
 
 interface ConsultFormProps {
   itemNames: Record<string, string>;
@@ -83,6 +77,11 @@ export const ConsultForm = ({ itemNames }: ConsultFormProps) => {
             <br />
             内容を確認のうえ、ご記入いただいたメールアドレスへご連絡いたします。
           </p>
+          <LinePhotoNote
+            location="consult_done"
+            className="mt-6 rounded-lg border border-gray-200 bg-white px-4 py-4 text-sm leading-7 text-gray-700"
+            suffix="フォームに書いたお名前かメールアドレスを添えてください。"
+          />
           <Link
             href="/"
             className="mt-8 inline-block rounded-full bg-red-600 px-8 py-3 text-sm font-bold text-white transition-all duration-200 ease-out hover:scale-105"
@@ -162,6 +161,7 @@ export const ConsultForm = ({ itemNames }: ConsultFormProps) => {
               }
               className="rounded-lg border border-gray-300 px-4 py-3 text-sm focus:border-red-600 focus:outline-none"
             />
+            <span className="text-xs text-gray-600">写真は、送信後に公式LINEから送れます。</span>
           </label>
 
           <fieldset className="flex flex-col gap-2">

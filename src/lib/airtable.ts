@@ -42,6 +42,22 @@ export async function createAirtableRecord(
   return res.json();
 }
 
+// 日本語版の相談・依頼の記録。「認知経路」に未登録の選択肢があって拒否された場合（422）は、
+// 問い合わせ自体を取りこぼさないよう、認知経路を本文に移して登録し直す。
+export async function createInquiryRecord(fields: Record<string, unknown>) {
+  try {
+    return await createAirtableRecord(AIRTABLE_TABLE_INQUIRIES, fields);
+  } catch (err) {
+    const { 認知経路: awareness, ...rest } = fields;
+    if (!Array.isArray(awareness) || !(err instanceof Error) || !err.message.includes("(422)")) throw err;
+    console.error(err);
+    return createAirtableRecord(AIRTABLE_TABLE_INQUIRIES, {
+      ...rest,
+      希望内容詳細: `${rest["希望内容詳細"]}\n\n【認知経路】${awareness.join(", ")}`,
+    });
+  }
+}
+
 // 英語版の注文（「海外注文」）専用。トークンも専用の AIRTABLE_EN_ORDER_TOKEN を使う。
 export const AIRTABLE_TABLE_EN_ORDERS = "tblGn1Hgh7WzQWaQB";
 

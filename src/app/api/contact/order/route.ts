@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { AIRTABLE_TABLE_INQUIRIES, createAirtableRecord, nowInJST } from "@/lib/airtable";
+import { createInquiryRecord, nowInJST } from "@/lib/airtable";
 import { sendConfirmationMail, sendNotificationMail } from "@/lib/mail";
 
 export async function POST(req: Request) {
@@ -47,7 +47,7 @@ export async function POST(req: Request) {
   if (utm) fields["流入元"] = utm;
 
   try {
-    await createAirtableRecord(AIRTABLE_TABLE_INQUIRIES, fields);
+    await createInquiryRecord(fields);
   } catch (err) {
     console.error(err);
     return NextResponse.json({ ok: false, error: "airtable_error" }, { status: 502 });
