@@ -5,6 +5,14 @@ export const MCARD_FORM_PATH = "/contact/mcard";
 // 日本語版（後払い）専用の案内文。英語版は注文時決済なので使わないこと
 export const PAYMENT_REASSURANCE = "お支払いは商品到着後でOK（先払い不要）。";
 export const PAYMENT_REASSURANCE_SHORT = "お支払いは商品到着後";
+// 相談・依頼フォーム共通の「何でお知りになりましたか」。Airtable の「認知経路」の選択肢名と対応する
+export const AWARENESS_OPTIONS = [
+  "ご紹介（知人・関係者）",
+  "インターネット検索",
+  "ChatGPTなどのAI",
+  "SNS（X, Instagramなど）",
+  "その他",
+];
 export const PRIVACY_POLICY_PATH = "/privacy";
 export const X_HANDLE = "@furakutaru";
 export const X_URL = "https://x.com/furakutaru";

@@ -3,6 +3,9 @@ import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { getStoredUtm } from "@/lib/utm";
 import { sendEvent } from "@/lib/analytics";
+import { AWARENESS_OPTIONS } from "@/data/contact";
+import { PhotoFailedNote, PhotoField } from "@/components/PhotoField";
+import { postInquiry, type PhotoAttachment } from "@/lib/photos";
 
 const ITEM_OPTIONS = [
   "名刺",
@@ -24,13 +27,6 @@ const CONTACT_METHOD_OPTIONS = ["メール", "X DM", "LINE", "指定なし"];
 
 const PAYMENT_OPTIONS = ["銀行振込", "PayPay", "PayPal（クレジットカード）", "未定・相談したい"];
 
-const AWARENESS_OPTIONS = [
-  "ご紹介（知人・関係者）",
-  "インターネット検索",
-  "SNS（X, Instagramなど）",
-  "その他",
-];
-
 export default function OrderFormPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -41,6 +37,9 @@ export default function OrderFormPage() {
   const [paymentMethod, setPaymentMethod] = useState("");
   const [awareness, setAwareness] = useState<string[]>([]);
   const [agree, setAgree] = useState(false);
+  const [photos, setPhotos] = useState<PhotoAttachment[]>([]);
+  const [photosBusy, setPhotosBusy] = useState(false);
+  const [photosFailed, setPhotosFailed] = useState(false);
   const [status, setStatus] = useState<"idle" | "submitting" | "done" | "error">("idle");
 
   const toggleItem = (value: string) => {
@@ -64,7 +63,7 @@ export default function OrderFormPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (status === "submitting") return;
+    if (status === "submitting" || photosBusy) return;
     if (items.length === 0) {
       setStatus("error");
       return;
@@ -72,10 +71,9 @@ export default function OrderFormPage() {
     setStatus("submitting");
 
     try {
-      const res = await fetch("/api/contact/order", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      const result = await postInquiry(
+        "/api/contact/order",
+        {
           name,
           email,
           items,
@@ -86,12 +84,12 @@ export default function OrderFormPage() {
           awareness,
           agree,
           utm: getStoredUtm(),
-        }),
-      });
+        },
+        photos
+      );
 
-      if (!res.ok) throw new Error("submit_failed");
-
-      sendEvent("contact_form_submit", { form: "order_request" });
+      sendEvent("contact_form_submit", { form: "order_request", photos: photos.length });
+      setPhotosFailed(result.photosFailed);
       setStatus("done");
     } catch {
       setStatus("error");
@@ -108,6 +106,7 @@ export default function OrderFormPage() {
             <br />
             内容を確認のうえ、ご記入いただいたメールアドレスへご連絡いたします。
           </p>
+          {photosFailed && <PhotoFailedNote />}
           <Link
             href="/"
             className="mt-8 inline-block rounded-full bg-red-600 px-8 py-3 text-sm font-bold text-white transition-all duration-200 ease-out hover:scale-105"
@@ -212,9 +211,17 @@ export default function OrderFormPage() {
               className="rounded-lg border border-gray-300 px-4 py-3 text-sm focus:border-red-600 focus:outline-none"
             />
             <span className="text-xs text-gray-500">
-              サイズ・枚数などの細かい仕様は、送信後にメールで確認させていただきます。参考資料がある場合はメールでお送りください。
+              サイズ・枚数などの細かい仕様は、送信後にメールで確認させていただきます。写真以外の参考資料はメールでお送りください。
             </span>
           </label>
+
+          <PhotoField
+            photos={photos}
+            onChange={setPhotos}
+            busy={photosBusy}
+            onBusyChange={setPhotosBusy}
+            disabled={status === "submitting"}
+          />
 
           <fieldset className="flex flex-col gap-2">
             <legend className="text-sm font-semibold text-gray-800">お支払い方法</legend>
@@ -280,10 +287,10 @@ export default function OrderFormPage() {
 
           <button
             type="submit"
-            disabled={status === "submitting"}
+            disabled={status === "submitting" || photosBusy}
             className="rounded-full bg-red-600 py-4 text-base font-bold text-white transition-all duration-200 ease-out hover:scale-[1.02] disabled:opacity-60"
           >
-            {status === "submitting" ? "送信中…" : "依頼内容を送信する"}
+            {status === "submitting" ? (photos.length > 0 ? "写真を送信中…" : "送信中…") : "依頼内容を送信する"}
           </button>
         </form>
       </div>

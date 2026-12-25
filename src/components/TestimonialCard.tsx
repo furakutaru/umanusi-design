@@ -1,13 +1,14 @@
 import React from "react";
+import Link from "next/link";
+import type { Testimonial } from "../data/testimonials";
 
-interface TestimonialCardProps {
-  customer: string;
-  testimonial: string;
-}
+type TestimonialCardProps = Omit<Testimonial, "id">;
 
 export function TestimonialCard({
   customer,
-  testimonial
+  testimonial,
+  workId,
+  itemLabel,
 }: TestimonialCardProps) {
   return (
     <article className="w-[300px] min-w-0 max-w-full h-full flex flex-col">
@@ -19,6 +20,14 @@ export function TestimonialCard({
           <blockquote className="mt-4 text-base leading-6 text-gray-700 break-words w-full min-w-0">
             {testimonial}
           </blockquote>
+          {workId && (
+            <Link
+              href={`/works/${workId}`}
+              className="mt-auto pt-4 text-sm font-semibold text-red-600 underline underline-offset-4"
+            >
+              {itemLabel}の制作事例を見る
+            </Link>
+          )}
         </div>
       </div>
     </article>

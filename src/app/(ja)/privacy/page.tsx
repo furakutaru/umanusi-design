@@ -17,7 +17,7 @@ export default function PrivacyPolicyPage() {
           <section>
             <h2 className="text-base font-bold text-gray-900">1. 個人情報の利用目的</h2>
             <p className="mt-2">
-              UMANUSI Design（以下「当サービス」）は、お問い合わせ・ご相談・ご依頼・ご注文フォームを通じてお預かりした氏名、メールアドレス、郵送先住所などの個人情報を、以下の目的の範囲内で利用します。
+              UMANUSI Design（以下「当サービス」）は、お問い合わせ・ご相談・ご依頼・ご注文フォームを通じてお預かりした氏名、メールアドレス、郵送先住所、写真などの個人情報を、以下の目的の範囲内で利用します。
             </p>
             <ul className="mt-2 list-disc pl-5">
               <li>お問い合わせ・ご相談・ご依頼・ご注文への対応、確認、ご連絡のため</li>

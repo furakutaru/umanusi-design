@@ -15,6 +15,7 @@ const MENU_GROUPS = [
     children: [
       { label: '対応アイテム', href: '/items' },
       { label: '制作事例', href: '/works' },
+      { label: '初勝利の記念に', href: '/scenes/first-win' },
       { label: '制作の流れ', href: '/#process' },
     ],
   },

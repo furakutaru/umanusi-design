@@ -14,6 +14,7 @@ const AREAS = [
     title: "愛馬の記念グッズ",
     description: "勝利記念・引退記念・出走記念など、大切な瞬間を形に残します。",
     category: "memorial",
+    link: { href: "/scenes/first-win", label: "初勝利の記念、何を作る？" },
     image: "/whatwecanmake-memorial.webp" as string | undefined,
   },
   {
@@ -66,6 +67,14 @@ export const WhatWeCanMake = () => {
                 <div className="p-6 flex flex-col gap-2">
                   <h3 className="text-lg font-bold text-gray-900">{area.title}</h3>
                   <p className="text-sm text-gray-600">{area.description}</p>
+                  {area.link && (
+                    <Link
+                      href={area.link.href}
+                      className="text-sm font-semibold text-red-600 underline underline-offset-4"
+                    >
+                      {area.link.label}
+                    </Link>
+                  )}
                 </div>
               </div>
             );

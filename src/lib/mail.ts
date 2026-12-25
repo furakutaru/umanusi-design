@@ -1,5 +1,17 @@
+export interface MailAttachment {
+  filename: string;
+  /** base64 */
+  content: string;
+}
+
 // 送信できたら true、設定不足や API エラーで送れなかったら false を返す。
-async function sendMail(to: string, subject: string, text: string, replyTo?: string): Promise<boolean> {
+async function sendMail(
+  to: string,
+  subject: string,
+  text: string,
+  replyTo?: string,
+  attachments: MailAttachment[] = []
+): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.NOTIFY_FROM_EMAIL;
 
@@ -20,6 +32,7 @@ async function sendMail(to: string, subject: string, text: string, replyTo?: str
       subject,
       text,
       ...(replyTo ? { reply_to: replyTo } : {}),
+      ...(attachments.length > 0 ? { attachments } : {}),
     }),
   });
 
@@ -31,13 +44,17 @@ async function sendMail(to: string, subject: string, text: string, replyTo?: str
   return true;
 }
 
-export async function sendNotificationMail(subject: string, text: string): Promise<boolean> {
+export async function sendNotificationMail(
+  subject: string,
+  text: string,
+  attachments: MailAttachment[] = []
+): Promise<boolean> {
   const to = process.env.NOTIFY_TO_EMAIL;
   if (!to) {
     console.warn("NOTIFY_TO_EMAIL is not set; skipping notification mail");
     return false;
   }
-  return sendMail(to, subject, text);
+  return sendMail(to, subject, text, undefined, attachments);
 }
 
 // replyTo を渡すと、お客様の「返信」がそのアドレスに届く。

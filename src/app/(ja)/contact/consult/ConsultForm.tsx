@@ -3,14 +3,9 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { getStoredUtm } from "@/lib/utm";
 import { sendEvent } from "@/lib/analytics";
-import { PAYMENT_REASSURANCE } from "@/data/contact";
-
-const AWARENESS_OPTIONS = [
-  "ご紹介（知人・関係者）",
-  "インターネット検索",
-  "SNS（X, Instagramなど）",
-  "その他",
-];
+import { AWARENESS_OPTIONS, PAYMENT_REASSURANCE } from "@/data/contact";
+import { PhotoFailedNote, PhotoField } from "@/components/PhotoField";
+import { postInquiry, type PhotoAttachment } from "@/lib/photos";
 
 interface ConsultFormProps {
   itemNames: Record<string, string>;
@@ -23,6 +18,9 @@ export const ConsultForm = ({ itemNames }: ConsultFormProps) => {
   const [message, setMessage] = useState("");
   const [awareness, setAwareness] = useState<string[]>([]);
   const [agree, setAgree] = useState(false);
+  const [photos, setPhotos] = useState<PhotoAttachment[]>([]);
+  const [photosBusy, setPhotosBusy] = useState(false);
+  const [photosFailed, setPhotosFailed] = useState(false);
   const [status, setStatus] = useState<"idle" | "submitting" | "done" | "error">("idle");
 
   // 商品ページから来た場合（?item=商品id）、相談する商品を引き継ぐ
@@ -46,14 +44,13 @@ export const ConsultForm = ({ itemNames }: ConsultFormProps) => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (status === "submitting") return;
+    if (status === "submitting" || photosBusy) return;
     setStatus("submitting");
 
     try {
-      const res = await fetch("/api/contact/consult", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      const result = await postInquiry(
+        "/api/contact/consult",
+        {
           name,
           email,
           message,
@@ -61,12 +58,12 @@ export const ConsultForm = ({ itemNames }: ConsultFormProps) => {
           awareness,
           agree,
           utm: getStoredUtm(),
-        }),
-      });
+        },
+        photos
+      );
 
-      if (!res.ok) throw new Error("submit_failed");
-
-      sendEvent("contact_form_submit", { form: "consult", item: itemId || undefined });
+      sendEvent("contact_form_submit", { form: "consult", item: itemId || undefined, photos: photos.length });
+      setPhotosFailed(result.photosFailed);
       setStatus("done");
     } catch {
       setStatus("error");
@@ -83,6 +80,7 @@ export const ConsultForm = ({ itemNames }: ConsultFormProps) => {
             <br />
             内容を確認のうえ、ご記入いただいたメールアドレスへご連絡いたします。
           </p>
+          {photosFailed && <PhotoFailedNote />}
           <Link
             href="/"
             className="mt-8 inline-block rounded-full bg-red-600 px-8 py-3 text-sm font-bold text-white transition-all duration-200 ease-out hover:scale-105"
@@ -164,6 +162,14 @@ export const ConsultForm = ({ itemNames }: ConsultFormProps) => {
             />
           </label>
 
+          <PhotoField
+            photos={photos}
+            onChange={setPhotos}
+            busy={photosBusy}
+            onBusyChange={setPhotosBusy}
+            disabled={status === "submitting"}
+          />
+
           <fieldset className="flex flex-col gap-2">
             <legend className="text-sm font-semibold text-gray-800">
               UMANUSI Designを何でお知りになりましたか
@@ -205,10 +211,10 @@ export const ConsultForm = ({ itemNames }: ConsultFormProps) => {
 
           <button
             type="submit"
-            disabled={status === "submitting"}
+            disabled={status === "submitting" || photosBusy}
             className="rounded-full bg-red-600 py-4 text-base font-bold text-white transition-all duration-200 ease-out hover:scale-[1.02] disabled:opacity-60"
           >
-            {status === "submitting" ? "送信中…" : "まずは相談してみる"}
+            {status === "submitting" ? (photos.length > 0 ? "写真を送信中…" : "送信中…") : "まずは相談してみる"}
           </button>
         </form>
       </div>

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ITEMS, ITEM_CATEGORY_LABELS } from "@/data/items";
+import { FIRST_WIN_ITEM_IDS, FIRST_WIN_PATH } from "@/data/firstWin";
+import { TESTIMONIALS } from "@/data/testimonials";
 import { WORKS } from "@/data/works";
 import { WorkCard } from "@/components/WorkCard";
 import { ItemImageGallery } from "@/components/ItemImageGallery";
@@ -53,6 +55,7 @@ export default async function ItemDetailPage({ params }: ItemDetailPageProps) {
   const relatedWorks = (item.relatedWorkIds ?? [])
     .map((workId) => WORKS.find((w) => w.id === workId))
     .filter((w): w is (typeof WORKS)[number] => Boolean(w));
+  const voices = TESTIMONIALS.filter((t) => t.itemId === item.id);
   const crossSellItem = item.crossSellItemId
     ? ITEMS.find((i) => i.id === item.crossSellItemId)
     : undefined;
@@ -156,6 +159,16 @@ export default async function ItemDetailPage({ params }: ItemDetailPageProps) {
             </Link>
           )}
 
+          {FIRST_WIN_ITEM_IDS.includes(item.id) && (
+            <p className="mb-10 text-sm text-gray-700">
+              初勝利の記念に何を作るか迷っている方は
+              <Link href={FIRST_WIN_PATH} className="ml-1 text-red-600 underline underline-offset-4">
+                選び方と費用の実例
+              </Link>
+              もご覧ください。
+            </p>
+          )}
+
           {item.externalUrl && (
             <a
               href={item.externalUrl}
@@ -198,6 +211,28 @@ export default async function ItemDetailPage({ params }: ItemDetailPageProps) {
               <div className="flex flex-col gap-4">
                 {item.itemFaq.map((faq) => (
                   <FAQItem key={faq.question} question={faq.question} answer={faq.answer} />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {voices.length > 0 && (
+            <div className="mb-10">
+              <h2 className="text-xl font-bold text-gray-900 mb-5">お客様の声</h2>
+              <div className="flex flex-col gap-5">
+                {voices.map((voice) => (
+                  <blockquote key={voice.id} className="border-l-4 border-red-600 pl-4">
+                    <p className="text-base font-semibold leading-7 text-gray-900">「{voice.testimonial}」</p>
+                    <footer className="mt-1 text-xs text-gray-600">
+                      {voice.customer}
+                      <Link
+                        href={`/works/${voice.workId}`}
+                        className="ml-3 inline-block text-red-600 underline underline-offset-4"
+                      >
+                        制作事例を見る
+                      </Link>
+                    </footer>
+                  </blockquote>
                 ))}
               </div>
             </div>

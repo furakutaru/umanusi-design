@@ -2,12 +2,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { TestimonialCard } from "./TestimonialCard";
 import { SliderArrow } from "./SliderArrow";
-
-interface Testimonial {
-  id: string;
-  customer: string;
-  testimonial: string;
-}
+import type { Testimonial } from "../data/testimonials";
 
 interface TestimonialSliderProps {
   testimonials: Testimonial[];
