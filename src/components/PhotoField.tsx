@@ -55,7 +55,7 @@ export const PhotoField = ({ photos, onChange, busy, onBusyChange, disabled = fa
   return (
     <div role="group" aria-labelledby="photo-field-label" className="flex flex-col gap-2">
       <span id="photo-field-label" className="text-sm font-semibold text-gray-800">
-        写真（任意・{MAX_PHOTOS}枚まで）
+        利用予定の写真・参考写真など（任意・{MAX_PHOTOS}枚まで）
       </span>
 
       {photos.length > 0 && (
@@ -103,7 +103,6 @@ export const PhotoField = ({ photos, onChange, busy, onBusyChange, disabled = fa
         tabIndex={-1}
         aria-hidden="true"
       />
-      <span className="text-xs text-gray-600">スマートフォンの写真で大丈夫です。</span>
       {error && (
         <p role="alert" className="text-xs text-red-600">
           {error}
