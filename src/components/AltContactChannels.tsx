@@ -1,7 +1,7 @@
 'use client';
 import React from "react";
 import { X_URL, LINE_URL } from "../data/contact";
-import { CHAT_ENABLED, sendEvent, openChatWidget } from "../lib/analytics";
+import { sendEvent } from "../lib/analytics";
 
 interface AltContactChannelsProps {
   location: string;
@@ -27,21 +27,6 @@ export const AltContactChannels = ({ location, tone = "muted" }: AltContactChann
   return (
     <p className={`mt-2 text-xs text-center ${TONE_TEXT_CLASS[tone]}`}>
       お急ぎの方は
-      {CHAT_ENABLED && (
-        <>
-          <button
-            type="button"
-            onClick={() => {
-              sendEvent("chat_open_click", { location });
-              openChatWidget();
-            }}
-            className={linkClass}
-          >
-            チャット
-          </button>
-          ・
-        </>
-      )}
       <a
         href={LINE_URL}
         target="_blank"
