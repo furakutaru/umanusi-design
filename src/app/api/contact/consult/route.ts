@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createInquiryRecord, nowInJST } from "@/lib/airtable";
+import { REPLY_TIME } from "@/data/contact";
 import { ITEMS } from "@/data/items";
 import {
   notifyWithPhotos,
@@ -93,7 +94,7 @@ export async function POST(req: Request) {
       `${name || "お客"}様`,
       "",
       "この度はUMANUSI Designへご相談いただき、ありがとうございます。",
-      "以下の内容で承りました。内容を確認のうえ、改めてご連絡いたします。",
+      `以下の内容で承りました。内容を確認のうえ、${REPLY_TIME}を目安に改めてご連絡いたします。`,
       "",
       `お問い合わせ内容:\n${message}`,
       ...(photoText ? ["", photoText] : []),

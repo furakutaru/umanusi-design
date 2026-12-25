@@ -2,6 +2,7 @@
 import React, { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { REPLY_TIME } from "@/data/contact";
 import { getStoredUtm } from "@/lib/utm";
 import { sendEvent } from "@/lib/analytics";
 
@@ -117,7 +118,7 @@ export default function McardFormPage() {
           <p className="mt-4 text-sm leading-7 text-gray-700">
             お申し込みありがとうございます。
             <br />
-            内容を確認のうえ、ご記入いただいたメールアドレスへご連絡いたします。
+            内容を確認のうえ、{REPLY_TIME}を目安に、ご記入いただいたメールアドレスへご連絡いたします。
           </p>
           <Link
             href="/"
@@ -465,6 +466,7 @@ export default function McardFormPage() {
           >
             {status === "submitting" ? "送信中…" : "申し込み内容を送信する"}
           </button>
+          <p className="-mt-3 text-center text-sm text-gray-600">{REPLY_TIME}を目安にご連絡します。</p>
         </form>
       </div>
     </main>

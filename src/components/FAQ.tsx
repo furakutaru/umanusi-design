@@ -1,9 +1,12 @@
 'use client';
 import React from "react";
+import Link from "next/link";
 import { FAQItem } from "./FAQItem";
 import { FadeIn } from "./FadeIn";
 import { AnimatedUnderline } from "./AnimatedUnderline";
 import { FAQ_DATA } from "../data/faq";
+
+const TOP_FAQ = FAQ_DATA.filter((faq) => faq.showOnTop);
 
 export const FAQ = () => {
   return (
@@ -16,7 +19,7 @@ export const FAQ = () => {
           </p>
         </FadeIn>
         <div className="flex flex-col gap-6">
-          {FAQ_DATA.map((faq, index) => (
+          {TOP_FAQ.map((faq, index) => (
             <FadeIn key={index} delay={Math.min(index, 5) * 0.15}>
               <FAQItem
                 question={faq.question}
@@ -40,6 +43,14 @@ export const FAQ = () => {
               />
             </FadeIn>
           ))}
+        </div>
+        <div className="mt-10 text-center">
+          <Link
+            href="/faq"
+            className="inline-block px-8 py-4 rounded-full bg-white text-red-600 text-lg font-bold shadow-md border border-red-600 border-solid transition-all duration-200 ease-out hover:bg-red-600 hover:text-white hover:scale-105 text-center"
+          >
+            よくある質問をすべて見る
+          </Link>
         </div>
       </div>
     </section>
