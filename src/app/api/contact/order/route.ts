@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createInquiryRecord, nowInJST } from "@/lib/airtable";
+import { REPLY_TIME } from "@/data/contact";
 import {
   notifyWithPhotos,
   photoConfirmationText,
@@ -99,7 +100,7 @@ export async function POST(req: Request) {
       `${name}様`,
       "",
       "この度はUMANUSI Designへご依頼いただき、ありがとうございます。",
-      "以下の内容で承りました。内容を確認のうえ、改めてご連絡いたします。",
+      `以下の内容で承りました。内容を確認のうえ、${REPLY_TIME}を目安に改めてご連絡いたします。`,
       "",
       `希望アイテム: ${items.join(", ")}`,
       deadline ? `希望納期: ${deadline}` : null,

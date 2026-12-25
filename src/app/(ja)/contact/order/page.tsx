@@ -3,7 +3,7 @@ import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { getStoredUtm } from "@/lib/utm";
 import { sendEvent } from "@/lib/analytics";
-import { AWARENESS_OPTIONS } from "@/data/contact";
+import { AWARENESS_OPTIONS, REPLY_TIME } from "@/data/contact";
 import { PhotoFailedNote, PhotoField } from "@/components/PhotoField";
 import { postInquiry, type PhotoAttachment } from "@/lib/photos";
 
@@ -104,7 +104,7 @@ export default function OrderFormPage() {
           <p className="mt-4 text-sm leading-7 text-gray-700">
             ご依頼ありがとうございます。
             <br />
-            内容を確認のうえ、ご記入いただいたメールアドレスへご連絡いたします。
+            内容を確認のうえ、{REPLY_TIME}を目安に、ご記入いただいたメールアドレスへご連絡いたします。
           </p>
           {photosFailed && <PhotoFailedNote />}
           <Link
@@ -292,6 +292,7 @@ export default function OrderFormPage() {
           >
             {status === "submitting" ? (photos.length > 0 ? "写真を送信中…" : "送信中…") : "依頼内容を送信する"}
           </button>
+          <p className="-mt-3 text-center text-sm text-gray-600">{REPLY_TIME}を目安にご連絡します。</p>
         </form>
       </div>
     </main>

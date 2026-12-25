@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { AIRTABLE_TABLE_MCARD, createAirtableRecord, nowInJST } from "@/lib/airtable";
+import { REPLY_TIME } from "@/data/contact";
 import { UNSAVED_NOTE, UNSAVED_SUBJECT_PREFIX } from "@/lib/inquiryRequest";
 import { sendConfirmationMail, sendNotificationMail } from "@/lib/mail";
 
@@ -165,7 +166,7 @@ export async function POST(req: Request) {
       `${name}様`,
       "",
       "この度は「更新できる馬主名刺」へお申し込みいただき、ありがとうございます。",
-      "以下の内容で承りました。内容を確認のうえ、改めてご連絡いたします。",
+      `以下の内容で承りました。内容を確認のうえ、${REPLY_TIME}を目安に改めてご連絡いたします。`,
       "",
       `希望枚数: ${quantity}`,
       `納品方法: ${delivery}`,
