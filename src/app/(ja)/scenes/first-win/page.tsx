@@ -28,6 +28,7 @@ export const metadata: Metadata = jaMetadata({
   description:
     "愛馬の初勝利に何を作るか迷っている馬主の方へ。「残す・配る・次のレースで使う」の目的別に、蹄鉄盾やトレーディングカード、横断幕などの選び方、費用と納期の目安、実際の制作例をご紹介します。",
   path: FIRST_WIN_PATH,
+  image: "/namura-lilac-hero.webp",
 });
 
 const CASE_PHOTOS = [

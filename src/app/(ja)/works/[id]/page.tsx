@@ -63,6 +63,7 @@ export async function generateMetadata({ params }: WorkDetailPageProps): Promise
     title: work.title,
     description: work.description,
     path: `/works/${work.id}`,
+    image: work.image,
   });
 }
 

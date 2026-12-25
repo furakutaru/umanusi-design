@@ -35,6 +35,7 @@ export async function generateMetadata({ params }: ItemDetailPageProps): Promise
     title: item.name,
     description: itemOverview(item),
     path: `/items/${item.id}`,
+    image: item.image,
   });
 }
 

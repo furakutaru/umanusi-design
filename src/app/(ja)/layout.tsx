@@ -3,7 +3,6 @@ import { geistSans, geistMono } from "@/app/fonts";
 import "@/app/globals.css";
 import Header from '@/components/Header';
 import { AnalyticsScripts } from '@/components/AnalyticsScripts';
-import { ChatWidget } from '@/components/ChatWidget';
 import { UtmCapture } from '@/components/UtmCapture';
 
 export const metadata: Metadata = {
@@ -61,7 +60,6 @@ export default function RootLayout({
         <Header />
         <AnalyticsScripts />
         {children}
-        <ChatWidget />
       </body>
     </html>
   );
