@@ -5,6 +5,8 @@ import {
   notifyWithPhotos,
   photoConfirmationText,
   readInquiryRequest,
+  UNSAVED_NOTE,
+  UNSAVED_SUBJECT_PREFIX,
   type InquiryRequest,
 } from "@/lib/inquiryRequest";
 import { sendConfirmationMail } from "@/lib/mail";
@@ -53,16 +55,18 @@ export async function POST(req: Request) {
   if (awareness && awareness.length > 0) fields["認知経路"] = awareness;
   if (utm) fields["流入元"] = utm;
 
+  let airtableOk = true;
   try {
     await createInquiryRecord(fields);
   } catch (err) {
+    airtableOk = false;
     console.error(err);
-    return NextResponse.json({ ok: false, error: "airtable_error" }, { status: 502 });
   }
 
-  const photosDelivered = await notifyWithPhotos(
-    `【UMANUSI Design】新しい相談：${name || "名前未入力"}様`,
+  const { notified, photosDelivered } = await notifyWithPhotos(
+    `${airtableOk ? "" : UNSAVED_SUBJECT_PREFIX}【UMANUSI Design】新しい相談：${name || "名前未入力"}様`,
     [
+      airtableOk ? null : UNSAVED_NOTE,
       `受信日時: ${fields["受信日時"]}`,
       `お名前: ${name || "（未入力）"}`,
       `メール: ${email}`,
@@ -75,6 +79,11 @@ export async function POST(req: Request) {
     photos,
     rejectedPhotos
   );
+
+  // 記録（Airtable）も通知メールも失敗した場合だけ、送信失敗として返す
+  if (!airtableOk && !notified) {
+    return NextResponse.json({ ok: false, error: "delivery_failed" }, { status: 502 });
+  }
 
   const photoText = photoConfirmationText(photos.length, photosDelivered);
   await sendConfirmationMail(

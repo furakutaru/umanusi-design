@@ -32,28 +32,37 @@ export async function readInquiryRequest<T>(req: Request): Promise<InquiryReques
   return { body, photos, rejectedPhotos: entries.length - photos.length };
 }
 
-// 写真付きで通知し、送れなければ写真なしで送り直す。写真をすべて届けられたら true。
+/** Airtable に保存できなかったときに、通知メールの件名・本文に付ける目印 */
+export const UNSAVED_SUBJECT_PREFIX = "【Airtable未登録】";
+export const UNSAVED_NOTE = "※ Airtable への記録に失敗しました。このメールが唯一の記録です。手動で登録してください。";
+
+export interface NotifyResult {
+  /** 通知メールを送れたか（写真なしでの送り直しを含む） */
+  notified: boolean;
+  /** 写真をすべて届けられたか */
+  photosDelivered: boolean;
+}
+
+// 写真付きで通知し、送れなければ写真なしで送り直す。
 export async function notifyWithPhotos(
   subject: string,
   text: string,
   photos: MailAttachment[],
   rejectedPhotos: number
-): Promise<boolean> {
+): Promise<NotifyResult> {
   if (photos.length > 0) {
     const note = `添付写真: ${photos.length}枚${rejectedPhotos > 0 ? `（ほか${rejectedPhotos}枚は受け取れませんでした）` : ""}`;
-    try {
-      if (await sendNotificationMail(subject, `${text}\n\n${note}`, photos)) return rejectedPhotos === 0;
-    } catch (err) {
-      console.error(err);
+    if (await sendNotificationMail(subject, `${text}\n\n${note}`, photos)) {
+      return { notified: true, photosDelivered: rejectedPhotos === 0 };
     }
   }
 
   const failed = photos.length + rejectedPhotos;
-  await sendNotificationMail(
+  const notified = await sendNotificationMail(
     subject,
     failed > 0 ? `${text}\n\n※写真${failed}枚が添付されていましたが、受け取れませんでした。` : text
   );
-  return failed === 0;
+  return { notified, photosDelivered: failed === 0 };
 }
 
 /** お客様への確認メールに添える、写真についての一文 */
