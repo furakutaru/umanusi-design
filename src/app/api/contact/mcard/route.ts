@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { AIRTABLE_TABLE_MCARD, createAirtableRecord, nowInJST } from "@/lib/airtable";
+import { UNSAVED_NOTE, UNSAVED_SUBJECT_PREFIX } from "@/lib/inquiryRequest";
 import { sendConfirmationMail, sendNotificationMail } from "@/lib/mail";
 
 const ORDER_TYPE_MAP: Record<string, string> = {
@@ -111,6 +112,7 @@ export async function POST(req: Request) {
   if (revisionDetails) fields["修正内容"] = revisionDetails;
   if (utm) fields["流入元"] = utm;
 
+  let airtableOk = true;
   try {
     await createAirtableRecord(
       AIRTABLE_TABLE_MCARD,
@@ -118,13 +120,14 @@ export async function POST(req: Request) {
       process.env.AIRTABLE_MCARD_BASE_ID
     );
   } catch (err) {
+    airtableOk = false;
     console.error(err);
-    return NextResponse.json({ ok: false, error: "airtable_error" }, { status: 502 });
   }
 
-  await sendNotificationMail(
-    `【UMANUSI Design】更新できる馬主名刺の申し込み：${name}様`,
+  const notified = await sendNotificationMail(
+    `${airtableOk ? "" : UNSAVED_SUBJECT_PREFIX}【UMANUSI Design】更新できる馬主名刺の申し込み：${name}様`,
     [
+      airtableOk ? null : UNSAVED_NOTE,
       `受付日時: ${receivedAt}`,
       `注文区分: ${ORDER_TYPE_MAP[orderType] || orderType}`,
       `UmanusiReward登録状況: ${REWARD_STATUS_MAP[rewardStatus] || rewardStatus}`,
@@ -149,6 +152,11 @@ export async function POST(req: Request) {
       .filter(Boolean)
       .join("\n\n")
   );
+
+  // 記録（Airtable）も通知メールも失敗した場合だけ、送信失敗として返す
+  if (!airtableOk && !notified) {
+    return NextResponse.json({ ok: false, error: "delivery_failed" }, { status: 502 });
+  }
 
   await sendConfirmationMail(
     email,

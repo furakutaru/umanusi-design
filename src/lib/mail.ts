@@ -4,7 +4,7 @@ export interface MailAttachment {
   content: string;
 }
 
-// 送信できたら true、設定不足や API エラーで送れなかったら false を返す。
+// 送信できたら true、設定不足・API エラー・通信エラーで送れなかったら false を返す（例外は投げない）。
 async function sendMail(
   to: string,
   subject: string,
@@ -20,21 +20,27 @@ async function sendMail(
     return false;
   }
 
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from,
-      to,
-      subject,
-      text,
-      ...(replyTo ? { reply_to: replyTo } : {}),
-      ...(attachments.length > 0 ? { attachments } : {}),
-    }),
-  });
+  let res: Response;
+  try {
+    res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from,
+        to,
+        subject,
+        text,
+        ...(replyTo ? { reply_to: replyTo } : {}),
+        ...(attachments.length > 0 ? { attachments } : {}),
+      }),
+    });
+  } catch (err) {
+    console.error("Resend request failed (network):", err);
+    return false;
+  }
 
   if (!res.ok) {
     const body = await res.text();
