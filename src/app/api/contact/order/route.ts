@@ -1,27 +1,36 @@
 import { NextResponse } from "next/server";
 import { createInquiryRecord, nowInJST } from "@/lib/airtable";
-import { sendConfirmationMail, sendNotificationMail } from "@/lib/mail";
+import {
+  notifyWithPhotos,
+  photoConfirmationText,
+  readInquiryRequest,
+  type InquiryRequest,
+} from "@/lib/inquiryRequest";
+import { sendConfirmationMail } from "@/lib/mail";
+
+interface InquiryBody {
+  name?: string;
+  email?: string;
+  items?: string[];
+  contactMethod?: string;
+  deadline?: string;
+  message?: string;
+  paymentMethod?: string;
+  awareness?: string[];
+  utm?: string;
+  agree?: boolean;
+}
 
 export async function POST(req: Request) {
-  let body: {
-    name?: string;
-    email?: string;
-    items?: string[];
-    contactMethod?: string;
-    deadline?: string;
-    message?: string;
-    paymentMethod?: string;
-    awareness?: string[];
-    utm?: string;
-    agree?: boolean;
-  };
+  let request: InquiryRequest<InquiryBody>;
 
   try {
-    body = await req.json();
+    request = await readInquiryRequest<InquiryBody>(req);
   } catch {
     return NextResponse.json({ ok: false, error: "invalid_body" }, { status: 400 });
   }
 
+  const { body, photos, rejectedPhotos } = request;
   const { name, email, items, contactMethod, deadline, message, paymentMethod, awareness, utm, agree } = body;
 
   if (!name || !email || !items || items.length === 0 || !message || !agree) {
@@ -36,7 +45,7 @@ export async function POST(req: Request) {
     氏名: name,
     メール: email,
     希望アイテム: items,
-    希望内容詳細: message,
+    希望内容詳細: photos.length > 0 ? `${message}\n\n【添付写真】${photos.length}枚` : message,
     ステータス: "新規",
   };
 
@@ -53,7 +62,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "airtable_error" }, { status: 502 });
   }
 
-  await sendNotificationMail(
+  const photosDelivered = await notifyWithPhotos(
     `【UMANUSI Design】新しい依頼：${name}様`,
     [
       `受信日時: ${fields["受信日時"]}`,
@@ -68,9 +77,12 @@ export async function POST(req: Request) {
       utm ? `流入元: ${utm}` : null,
     ]
       .filter(Boolean)
-      .join("\n\n")
+      .join("\n\n"),
+    photos,
+    rejectedPhotos
   );
 
+  const photoText = photoConfirmationText(photos.length, photosDelivered);
   await sendConfirmationMail(
     email,
     "【UMANUSI Design】ご依頼ありがとうございます",
@@ -83,6 +95,7 @@ export async function POST(req: Request) {
       `希望アイテム: ${items.join(", ")}`,
       deadline ? `希望納期: ${deadline}` : null,
       `ご依頼内容の詳細:\n${message}`,
+      ...(photoText ? ["", photoText] : []),
       "",
       "※このメールは送信確認のための自動返信です。心当たりがない場合はこのメールを破棄してください。",
     ]
@@ -90,5 +103,5 @@ export async function POST(req: Request) {
       .join("\n")
   );
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, photosFailed: !photosDelivered });
 }

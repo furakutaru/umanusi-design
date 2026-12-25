@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ConsultCTA } from "@/components/ConsultCTA";
 import { ExternalLinkIcon } from "@/components/ExternalLinkIcon";
-import { LinePhotoNote } from "@/components/LinePhotoNote";
 import { WorkCard } from "@/components/WorkCard";
 import { JsonLd } from "@/components/en/JsonLd";
 import { CONSULT_FORM_PATH } from "@/data/contact";
@@ -233,7 +232,7 @@ export default function FirstWinPage() {
             label="初勝利の記念を相談する"
             className="mt-6"
           />
-          <LinePhotoNote location="scene_first_win" className="mt-3 text-center text-sm text-gray-700" />
+          <p className="mt-3 text-center text-sm text-gray-700">写真は相談フォームに添付できます。</p>
         </div>
       </section>
 

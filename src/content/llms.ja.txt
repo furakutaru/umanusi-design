@@ -71,12 +71,12 @@
 
 ## 相談・依頼の窓口
 
-- [まずは相談してみる（軽量フォーム）](https://www.umanusi-design.com/contact/consult): 「いくらくらい？」「こんなの作れる？」向け。名前任意、1分程度で送信可
-- [制作を依頼する（依頼フォーム）](https://www.umanusi-design.com/contact/order): 作りたいものがある程度決まっている方向け。アイテムや納期を伝える
+- [まずは相談してみる（軽量フォーム）](https://www.umanusi-design.com/contact/consult): 「いくらくらい？」「こんなの作れる？」向け。名前任意、1分程度で送信可。写真を3枚まで添付できる（任意）
+- [制作を依頼する（依頼フォーム）](https://www.umanusi-design.com/contact/order): 作りたいものがある程度決まっている方向け。アイテムや納期を伝える。写真を3枚まで添付できる（任意）
 - [更新できる馬主名刺を申し込む](https://www.umanusi-design.com/contact/mcard): 専用フォーム。UmanusiReward への登録が前提
 - [お問い合わせページ](https://www.umanusi-design.com/contact): 上記フォームへの入口と他の連絡方法の一覧
 - X（旧Twitter）DM：@furakutaru（リプライでも可）
-- 公式LINE：お問い合わせページから友だち追加。愛馬の写真もそのまま送れる（フォームには画像を添付できない）
+- 公式LINE：お問い合わせページから友だち追加。愛馬の写真もそのまま送れる
 - サイト内チャット：各ページ右下のチャット（Tawk.to）
 
 ## 参考ページ

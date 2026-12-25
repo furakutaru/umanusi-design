@@ -1,25 +1,34 @@
 import { NextResponse } from "next/server";
 import { createInquiryRecord, nowInJST } from "@/lib/airtable";
 import { ITEMS } from "@/data/items";
-import { sendConfirmationMail, sendNotificationMail } from "@/lib/mail";
+import {
+  notifyWithPhotos,
+  photoConfirmationText,
+  readInquiryRequest,
+  type InquiryRequest,
+} from "@/lib/inquiryRequest";
+import { sendConfirmationMail } from "@/lib/mail";
+
+interface InquiryBody {
+  name?: string;
+  email?: string;
+  message?: string;
+  itemId?: string;
+  awareness?: string[];
+  utm?: string;
+  agree?: boolean;
+}
 
 export async function POST(req: Request) {
-  let body: {
-    name?: string;
-    email?: string;
-    message?: string;
-    itemId?: string;
-    awareness?: string[];
-    utm?: string;
-    agree?: boolean;
-  };
+  let request: InquiryRequest<InquiryBody>;
 
   try {
-    body = await req.json();
+    request = await readInquiryRequest<InquiryBody>(req);
   } catch {
     return NextResponse.json({ ok: false, error: "invalid_body" }, { status: 400 });
   }
 
+  const { body, photos, rejectedPhotos } = request;
   const { name, email, itemId, awareness, utm, agree } = body;
 
   // 商品ページ経由の相談は、専用の列を増やさず本文の先頭に商品名を付けて記録する
@@ -36,7 +45,7 @@ export async function POST(req: Request) {
     問い合わせ内容: summary,
     受信日時: nowInJST(),
     メール: email,
-    希望内容詳細: message,
+    希望内容詳細: photos.length > 0 ? `${message}\n\n【添付写真】${photos.length}枚` : message,
     ステータス: "新規",
   };
 
@@ -51,7 +60,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "airtable_error" }, { status: 502 });
   }
 
-  await sendNotificationMail(
+  const photosDelivered = await notifyWithPhotos(
     `【UMANUSI Design】新しい相談：${name || "名前未入力"}様`,
     [
       `受信日時: ${fields["受信日時"]}`,
@@ -62,9 +71,12 @@ export async function POST(req: Request) {
       utm ? `流入元: ${utm}` : null,
     ]
       .filter(Boolean)
-      .join("\n\n")
+      .join("\n\n"),
+    photos,
+    rejectedPhotos
   );
 
+  const photoText = photoConfirmationText(photos.length, photosDelivered);
   await sendConfirmationMail(
     email,
     "【UMANUSI Design】お問い合わせありがとうございます",
@@ -75,10 +87,11 @@ export async function POST(req: Request) {
       "以下の内容で承りました。内容を確認のうえ、改めてご連絡いたします。",
       "",
       `お問い合わせ内容:\n${message}`,
+      ...(photoText ? ["", photoText] : []),
       "",
       "※このメールは送信確認のための自動返信です。心当たりがない場合はこのメールを破棄してください。",
     ].join("\n")
   );
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, photosFailed: !photosDelivered });
 }
