@@ -13,6 +13,8 @@ function itemLine(item: Item): string {
     leadTime && `納期目安 ${leadTime}`,
     print && `${item.printPriceLabel ?? "参考印刷代"} ${print}`,
     item.specNote && `仕様 ${item.specNote}`,
+    item.addOn &&
+      `オプション ${item.addOn.title}：${item.addOn.choices.map((c) => `${c.name} ${c.price}`).join("、")}。${item.addOn.notes.join("")}`,
   ].filter((fact): fact is string => Boolean(fact));
   return `- [${item.name}](${SITE_URL}/items/${item.id}): ${item.summary}${facts.map((f) => `【${oneLine(f).replace(" ", "】")}`).join("")}`;
 }

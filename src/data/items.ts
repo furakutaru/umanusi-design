@@ -11,6 +11,15 @@ export const ITEM_CATEGORY_LABELS: Record<ItemCategory, string> = {
   other: "その他",
 };
 
+export interface ItemAddOn {
+  title: string;
+  lead: string;
+  description: string;
+  // price は本体に上乗せする金額（例："+2,480円（送料込み）"）
+  choices: { name: string; price: string }[];
+  notes: string[];
+}
+
 export interface Item {
   id: string;
   name: string;
@@ -32,6 +41,8 @@ export interface Item {
   printPriceLabel?: string;
   specNote?: string;
   useCases?: string;
+  // 本体に追加できる有料オプション（詳細ページと llms.txt に表示）
+  addOn?: ItemAddOn;
   featured?: boolean;
   externalUrl?: string;
   // このアイテムに対応する制作事例（src/data/works.ts の id）。詳細ページ下部に表示
@@ -88,6 +99,21 @@ export const ITEMS: Item[] = [
     specNote: "ホログラム加工／角丸仕上げ。上記以外の枚数・仕様もご相談可能",
     useCases:
       "重賞勝利など特別な記念品に、競走馬引退時の関係者への贈り物に、馬主会やオーナーズイベントでのファン交流・会話のきっかけに、調教師・騎手への感謝の贈り物に。",
+    addOn: {
+      title: "マグネットローダーオプション",
+      lead: "大切な1枚を、飾って守れるマグネットローダーに。",
+      description:
+        "磁石で開閉が簡単、UVカット仕様のマグネットローダー5個セットです。配る用とは別に、ご自分用・贈呈用にどうぞ。",
+      choices: [
+        { name: "マグネットローダー5個セット", price: "+2,480円（送料込み）" },
+        { name: "スタンド付き5個セット", price: "+2,980円（送料込み）" },
+      ],
+      notes: [
+        "カードは印刷所から、ローダーは当方から別々に発送します。",
+        "カードの封入はお客様ご自身でお願いいたします。",
+        "複数セット（20枚分など）をご希望の場合は、枚数に応じて個別にお見積りしますのでご相談ください。",
+      ],
+    },
   },
   {
     id: "acrylic-stand",
