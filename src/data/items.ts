@@ -41,6 +41,8 @@ export interface Item {
   printPriceLabel?: string;
   specNote?: string;
   useCases?: string;
+  // 傾けて光り、裏返せるカードの見本（表・裏は同じ寸法にする）
+  holoSample?: { front: string; back: string; width: number; height: number; alt: string };
   // 本体に追加できる有料オプション（詳細ページと llms.txt に表示）
   addOn?: ItemAddOn;
   featured?: boolean;
@@ -99,6 +101,13 @@ export const ITEMS: Item[] = [
     specNote: "ホログラム加工／角丸仕上げ。上記以外の枚数・仕様もご相談可能",
     useCases:
       "重賞勝利など特別な記念品に、競走馬引退時の関係者への贈り物に、馬主会やオーナーズイベントでのファン交流・会話のきっかけに、調教師・騎手への感謝の贈り物に。",
+    holoSample: {
+      front: "/little-lily-card-front.webp",
+      back: "/little-lily-card-back.webp",
+      width: 733,
+      height: 460,
+      alt: "リトルリリイ号のホログラムトレーディングカード",
+    },
     addOn: {
       title: "マグネットローダーオプション",
       lead: "大切な1枚を、飾って守れるマグネットローダーに。",
