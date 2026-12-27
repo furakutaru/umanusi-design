@@ -6,6 +6,7 @@ import { FIRST_WIN_ITEM_IDS, FIRST_WIN_PATH } from "@/data/firstWin";
 import { TESTIMONIALS } from "@/data/testimonials";
 import { WORKS } from "@/data/works";
 import { WorkCard } from "@/components/WorkCard";
+import { HoloFlipCard } from "@/components/HoloFlipCard";
 import { ItemImageGallery } from "@/components/ItemImageGallery";
 import { ExternalLinkIcon } from "@/components/ExternalLinkIcon";
 import { ConsultCTA } from "@/components/ConsultCTA";
@@ -103,6 +104,21 @@ export default async function ItemDetailPage({ params }: ItemDetailPageProps) {
               </Link>
             ))}
           </div>
+
+          {item.holoSample && (
+            <section className="mb-10 rounded-lg bg-gray-50 px-4 py-8 sm:px-8">
+              <h2 className="text-xl font-bold text-gray-900 text-center">ホログラムの輝きを見てみる</h2>
+              <p className="mt-2 mb-8 text-center text-sm text-gray-600">
+                カードに触れると傾き、光の色が変わります。画面上のイメージです。
+              </p>
+              <HoloFlipCard
+                front={{ src: item.holoSample.front, alt: `${item.holoSample.alt}（表面）` }}
+                back={{ src: item.holoSample.back, alt: `${item.holoSample.alt}（裏面）` }}
+                width={item.holoSample.width}
+                height={item.holoSample.height}
+              />
+            </section>
+          )}
 
           {item.price && (
             <div className="bg-gray-50 border border-gray-200 rounded-lg p-6 mb-6">
