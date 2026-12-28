@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { CheerSetBanner, CheerSetSection } from "./CheerSetSection";
 import { FeatureCard } from "./FeatureCard";
 import {
   DESIGN_PRICE_CARDS,
@@ -84,6 +85,8 @@ export const PricingSection = ({ asPage = false }: PricingSectionProps) => {
             ))}
           </p>
         </aside>
+
+        {asPage ? <CheerSetSection /> : <CheerSetBanner />}
 
         {/* 印刷代参考料金 */}
         <div className="mt-14 md:mt-20">

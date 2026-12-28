@@ -33,6 +33,8 @@
 
 - [対応アイテム一覧](https://www.umanusi-design.com/items): 全アイテムのカテゴリ別一覧
 
+{{CHEER_SET}}
+
 ## 初勝利の記念品を選ぶとき
 
 [愛馬の初勝利記念、何を作る？](https://www.umanusi-design.com/scenes/first-win) に、目的別の選び方と費用の実例を掲載している。

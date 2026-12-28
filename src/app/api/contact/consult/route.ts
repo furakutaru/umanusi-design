@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createInquiryRecord, nowInJST } from "@/lib/airtable";
 import { REPLY_TIME } from "@/data/contact";
+import { CHEER_SET_ID, CHEER_SET_NAME } from "@/data/cheerSet";
 import { ITEMS } from "@/data/items";
 import {
   notifyWithPhotos,
@@ -35,7 +36,8 @@ export async function POST(req: Request) {
   const { name, email, itemId, awareness, utm, agree } = body;
 
   // 商品ページ経由の相談は、専用の列を増やさず本文の先頭に商品名を付けて記録する
-  const itemName = itemId ? ITEMS.find((item) => item.id === itemId)?.name : undefined;
+  const itemName =
+    itemId === CHEER_SET_ID ? CHEER_SET_NAME : ITEMS.find((item) => item.id === itemId)?.name;
   const message = body.message && itemName ? `【ご相談のアイテム】${itemName}\n${body.message}` : body.message;
 
   if (!email || !message || !agree) {
