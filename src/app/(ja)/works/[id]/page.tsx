@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { WORKS, getRelatedWorks } from "@/data/works";
+import { CHEER_SET_NAME, CHEER_SET_PATH, CHEER_SET_PRICE, CHEER_SET_WORK_ID } from "@/data/cheerSet";
 import { ITEMS } from "@/data/items";
 import { WorkCard } from "@/components/WorkCard";
 import { ExternalLinkIcon } from "@/components/ExternalLinkIcon";
@@ -140,6 +141,24 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
                   return <p key={index}>{renderInlineMarkup(paragraph)}</p>;
                 })}
             </div>
+          )}
+
+          {work.id === CHEER_SET_WORK_ID && (
+            <aside className="mb-8 rounded-lg border-2 border-red-600 bg-neutral-800 p-5 md:p-6">
+              <h2 className="text-lg md:text-xl font-bold text-white">
+                ロゴ・応援タオル・横断幕を揃える「{CHEER_SET_NAME}」
+              </h2>
+              <p className="mt-2 text-sm leading-7 text-gray-200">
+                この事例と同じように、一つのデザインで3点を揃えるセットです。デザイン代{CHEER_SET_PRICE.designTotal}
+                （単品合計から{CHEER_SET_PRICE.discount}引き）、印刷代を含む総額の目安は{CHEER_SET_PRICE.total}です。
+              </p>
+              <Link
+                href={CHEER_SET_PATH}
+                className="mt-3 inline-block text-sm font-bold text-red-400 underline underline-offset-4 hover:text-red-300"
+              >
+                応援セットの内容と内訳を見る
+              </Link>
+            </aside>
           )}
 
           {relatedItems.length > 0 && (

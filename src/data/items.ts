@@ -252,7 +252,7 @@ export const ITEMS: Item[] = [
     featured: true,
     relatedWorkIds: ["luminaval-towel", "namura-lilac"],
     leadTime: "デザイン制作3日＋印刷約15日（計18日程度）",
-    printPriceExample: "昇華転写5枚 ¥7,760（タオル代・送料込み）※枚数が増えるほど1枚あたりの単価はお安くなります",
+    printPriceExample: "昇華転写5枚 ¥7,760（タオル代込み）＋送料¥350 ※枚数が増えるほど1枚あたりの単価はお安くなります",
     specNote:
       "フェイスタオル 約34cm×80cm（おすすめ／競馬場での携帯性・実用性◎）\nタオルマフラー 約20cm×110cm（首に巻いて応援、勝利時に掲げるのにも）",
     useCases: "スタンドからの応援に、口取り写真の記念アイテムに、馬主仲間や厩務員さんへの贈り物にも喜ばれます。",
