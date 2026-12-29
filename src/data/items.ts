@@ -13,6 +13,7 @@ export const ITEM_CATEGORY_LABELS: Record<ItemCategory, string> = {
 
 export interface ItemAddOn {
   title: string;
+  image?: { src: string; alt: string };
   lead: string;
   description: string;
   // price は本体に上乗せする金額（例："+2,480円（送料込み）"）
@@ -110,6 +111,10 @@ export const ITEMS: Item[] = [
     },
     addOn: {
       title: "マグネットローダーオプション",
+      image: {
+        src: "/card-magnet-loader.webp",
+        alt: "マグネットローダーに入れたオウケンデューク号のトレーディングカード（イメージ）",
+      },
       lead: "大切な1枚を、飾って守れるマグネットローダーに。",
       description:
         "磁石で開閉が簡単、UVカット仕様のマグネットローダー5個セットです。配る用とは別に、ご自分用・贈呈用にどうぞ。",

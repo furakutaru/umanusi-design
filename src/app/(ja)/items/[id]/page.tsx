@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ITEMS, ITEM_CATEGORY_LABELS } from "@/data/items";
@@ -163,26 +164,39 @@ export default async function ItemDetailPage({ params }: ItemDetailPageProps) {
           )}
 
           {item.addOn && (
-            <section className="border border-gray-200 rounded-lg p-6 mb-6">
-              <h2 className="text-xl font-bold text-gray-900">{item.addOn.title}</h2>
-              <p className="mt-2 text-base font-semibold text-gray-900 leading-7">{item.addOn.lead}</p>
-              <p className="mt-1 text-sm text-gray-700 leading-6">{item.addOn.description}</p>
-              <dl className="mt-4 border-t border-gray-200">
-                {item.addOn.choices.map((choice) => (
-                  <div
-                    key={choice.name}
-                    className="flex flex-wrap justify-between gap-x-4 gap-y-1 border-b border-gray-200 py-3"
-                  >
-                    <dt className="text-sm text-gray-900">{choice.name}</dt>
-                    <dd className="text-sm font-bold text-red-600">{choice.price}</dd>
-                  </div>
-                ))}
-              </dl>
-              <ul className="mt-4 space-y-1 text-xs text-gray-600 leading-5">
-                {item.addOn.notes.map((note) => (
-                  <li key={note}>※{note}</li>
-                ))}
-              </ul>
+            <section className="flex flex-col sm:flex-row border border-gray-200 rounded-lg overflow-hidden mb-6">
+              {item.addOn.image && (
+                <div className="relative aspect-[8/9] sm:aspect-auto sm:w-[30%] sm:flex-none">
+                  <Image
+                    src={item.addOn.image.src}
+                    alt={item.addOn.image.alt}
+                    fill
+                    sizes="(max-width: 639px) 94vw, 270px"
+                    className="object-cover"
+                  />
+                </div>
+              )}
+              <div className="min-w-0 flex-1 p-6">
+                <h2 className="text-xl font-bold text-gray-900">{item.addOn.title}</h2>
+                <p className="mt-2 text-base font-semibold text-gray-900 leading-7">{item.addOn.lead}</p>
+                <p className="mt-1 text-sm text-gray-700 leading-6">{item.addOn.description}</p>
+                <dl className="mt-4 border-t border-gray-200">
+                  {item.addOn.choices.map((choice) => (
+                    <div
+                      key={choice.name}
+                      className="flex flex-wrap justify-between gap-x-4 gap-y-1 border-b border-gray-200 py-3"
+                    >
+                      <dt className="text-sm text-gray-900">{choice.name}</dt>
+                      <dd className="text-sm font-bold text-red-600">{choice.price}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <ul className="mt-4 space-y-1 text-xs text-gray-600 leading-5">
+                  {item.addOn.notes.map((note) => (
+                    <li key={note}>※{note}</li>
+                  ))}
+                </ul>
+              </div>
             </section>
           )}
 
