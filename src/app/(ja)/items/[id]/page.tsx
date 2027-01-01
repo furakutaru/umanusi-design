@@ -195,6 +195,7 @@ export default async function ItemDetailPage({ params }: ItemDetailPageProps) {
                   {item.addOn.notes.map((note) => (
                     <li key={note}>※{note}</li>
                   ))}
+                  {item.addOn.image && <li>※画像はイメージです</li>}
                 </ul>
               </div>
             </section>
